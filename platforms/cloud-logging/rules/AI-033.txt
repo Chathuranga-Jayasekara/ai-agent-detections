@@ -1,0 +1,6 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="accept_task"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_origin="peer"
+AND jsonPayload.ai_validation="failed"
+AND jsonPayload.ai_object="peer_identity"

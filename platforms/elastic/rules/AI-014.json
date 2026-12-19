@@ -1,0 +1,33 @@
+{
+  "rule_id": "8432f229-726e-558b-b8f8-9d9156c41f99",
+  "name": "AI-014 MCP tool description drifted from the approved version",
+  "description": "A client accepted a tool description whose digest differs from the reviewed manifest.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"register_tool\" and ai_result:\"success\" and ai_protocol:\"mcp\" and ai_binding:\"mismatch\" and ai_object:\"description\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-014",
+    "tool"
+  ],
+  "references": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "https://community.owasp.org/attacks/MCP_Tool_Poisoning"
+  ],
+  "false_positives": [
+    "An owner released documentation edits before updating the approval manifest."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Diff the quarantined metadata against the reviewed revision. Identify clients that refreshed the tool list."
+}

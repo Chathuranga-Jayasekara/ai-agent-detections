@@ -1,0 +1,5 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="index_document"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_trust="unapproved"
+AND jsonPayload.ai_environment="production"

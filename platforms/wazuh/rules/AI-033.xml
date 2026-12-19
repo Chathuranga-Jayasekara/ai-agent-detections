@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115033" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^accept_task$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^peer$</field>
+    <field name="ai_validation" type="pcre2">^failed$</field>
+    <field name="ai_object" type="pcre2">^peer_identity$</field>
+    <description>AI-033 Unverified peer message triggered an accepted task</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+</group>

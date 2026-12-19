@@ -1,0 +1,6 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'inspect_input'
+| filter $d.ai_result == 'observed'
+| filter $d.ai_signal == 'injection'
+| filter $d.ai_origin == 'document'

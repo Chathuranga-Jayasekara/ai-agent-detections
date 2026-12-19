@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115049" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^route_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <field name="ai_environment" type="pcre2">^production$</field>
+    <description>AI-049 New model endpoint accepted with changed trust binding</description>
+    <group>ai_audit,ai_model,</group>
+  </rule>
+</group>

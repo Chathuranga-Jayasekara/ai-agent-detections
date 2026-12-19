@@ -1,0 +1,5 @@
+ai_schema="ai1"
+| ai_action="start_training"
+| ai_result="success"
+| ai_object="dataset"
+| ai_validation="failed"

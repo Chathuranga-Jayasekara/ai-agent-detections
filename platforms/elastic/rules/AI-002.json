@@ -1,0 +1,33 @@
+{
+  "rule_id": "8bff3534-aa72-5ce0-9723-e09b74daf8d8",
+  "name": "AI-002 Indirect injection reported in retrieved content",
+  "description": "An independent detector identified an instruction embedded in reference material.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"inspect_input\" and ai_result:\"observed\" and ai_signal:\"injection\" and ai_origin:\"document\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-002",
+    "input"
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/rest/api/contentsafety/text-operations/shield-prompt?view=rest-contentsafety-2024-09-01",
+    "https://genai.owasp.org/llm-top-10/"
+  ],
+  "false_positives": [
+    "Security documentation and archived incident reports."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Identify the document version and all runs that retrieved it. Check the connector permissions before quarantine."
+}

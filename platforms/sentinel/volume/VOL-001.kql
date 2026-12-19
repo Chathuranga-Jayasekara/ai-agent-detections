@@ -1,0 +1,8 @@
+AIEvents_CL
+| where ai_schema == "ai1" and ai_action == "inspect_input" and ai_result == "observed" and ai_origin == "user" and ai_signal == "injection"
+| where isnotempty(ai_org) and isnotempty(ai_actor) and isnotempty(ai_source) and isnotempty(ai_event_id)
+| extend window_s=bin(tolong(ai_ts), 300)
+| where isnotnull(window_s)
+| distinct ai_org, ai_actor, ai_source, window_s, ai_event_id
+| summarize hits=count() by ai_org, ai_actor, ai_source, window_s
+| where hits >= 8

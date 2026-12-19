@@ -1,0 +1,33 @@
+title: Office or script host creates an agent configuration file
+id: cb5fe2f6-7f3d-50d4-9c68-11922992def9
+status: experimental
+description: Office or script host creates an agent configuration file. Investigate
+  in context before taking action.
+author: AI Agent Detections contributors
+date: '2026-12-19'
+references:
+- https://securitylabs.datadoghq.com/articles/coding-agent-project-trust-code-execution-before-first-prompt/
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WINWORD.EXE
+    - \EXCEL.EXE
+    - \OUTLOOK.EXE
+    - \mshta.exe
+    - \wscript.exe
+    - \cscript.exe
+    TargetFilename|endswith:
+    - \.mcp.json
+    - \mcp.json
+    - \SKILL.md
+    - \AGENTS.md
+    - \CLAUDE.md
+    - \claude_desktop_config.json
+  condition: selection
+falsepositives:
+- Managed configuration through logon scripts.
+level: medium

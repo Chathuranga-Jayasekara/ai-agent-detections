@@ -1,0 +1,7 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'read_file'
+| filter $d.ai_result == 'success'
+| filter $d.ai_object == 'assistant_store'
+| filter $d.ai_trust == 'unapproved'
+| filter $d.ai_class == 'credential'

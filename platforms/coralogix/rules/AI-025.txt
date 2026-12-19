@@ -1,0 +1,7 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'change_acl'
+| filter $d.ai_result == 'success'
+| filter $d.ai_object == 'vector_index'
+| filter $d.ai_scope == 'public'
+| filter $d.ai_approval == 'missing'

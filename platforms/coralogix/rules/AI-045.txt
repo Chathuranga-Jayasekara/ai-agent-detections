@@ -1,0 +1,6 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'model_admin'
+| filter $d.ai_result == 'success'
+| filter $d.ai_object == 'ollama'
+| filter $d.ai_trust == 'unapproved'

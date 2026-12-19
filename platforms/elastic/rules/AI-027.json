@@ -1,0 +1,33 @@
+{
+  "rule_id": "333bf118-db5d-5feb-847c-a8d1b0e91cc2",
+  "name": "AI-027 Agent loaded a skill with a changed digest",
+  "description": "Active skill bytes differ from the approved release manifest.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"load_skill\" and ai_result:\"success\" and ai_binding:\"mismatch\" and ai_object:\"skill\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-027",
+    "supply"
+  ],
+  "references": [
+    "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
+    "https://securitylabs.datadoghq.com/articles/malicious-skills-supply-chain-risks-in-coding-agents-with-dynamic-context/"
+  ],
+  "false_positives": [
+    "The package manager rewrote line endings or metadata."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Compare the installed file tree with the signed release and identify sessions that loaded it."
+}

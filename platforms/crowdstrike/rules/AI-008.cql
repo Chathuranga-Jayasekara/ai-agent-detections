@@ -1,0 +1,5 @@
+ai_schema="ai1"
+| ai_action="database_write"
+| ai_result="success"
+| ai_origin="model"
+| ai_validation="skipped"

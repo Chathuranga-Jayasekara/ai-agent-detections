@@ -1,0 +1,11 @@
+<group name="ai_agent,">
+  <rule id="115051" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_limit" type="pcre2">^budget_exceeded$</field>
+    <description>AI-051 Inference continued past a hard spending ceiling</description>
+    <group>ai_audit,ai_model,</group>
+  </rule>
+</group>

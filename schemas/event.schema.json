@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI audit event ai1",
+  "type": "object",
+  "properties": {
+    "ai_action": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_actor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "ai_approval": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_binding": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_boundary": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_class": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_environment": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "ai_impact": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_lifecycle": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_limit": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_object": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_org": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "ai_origin": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_protocol": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "ai_result": {
+      "enum": [
+        "success",
+        "observed",
+        "denied",
+        "failed",
+        "unknown"
+      ]
+    },
+    "ai_role": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_run": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "ai_schema": {
+      "const": "ai1"
+    },
+    "ai_scope": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_signal": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "ai_trust": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "ai_ts": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ai_validation": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "ai_schema",
+    "ai_org",
+    "ai_actor",
+    "ai_event_id",
+    "ai_ts",
+    "ai_source",
+    "ai_action",
+    "ai_result"
+  ]
+}

@@ -1,0 +1,12 @@
+let starts = DeviceProcessEvents
+| where Timestamp > ago(1d) and isnotempty(ProcessUniqueId)
+| where InitiatingProcessFileName in~ ("cursor.exe","claude.exe","code.exe","codex.exe")
+| where FileName in~ ("node.exe","python.exe","powershell.exe","pwsh.exe")
+| project DeviceId, key=ProcessUniqueId, started=Timestamp, parent=InitiatingProcessFileName, child=FileName;
+DeviceNetworkEvents
+| where Timestamp > ago(1d) and ActionType == "ConnectionSuccess"
+| where isnotempty(InitiatingProcessUniqueId) and RemoteIP in ("169.254.169.254","100.100.100.200")
+| project Timestamp, DeviceId, ReportId, DeviceName, key=InitiatingProcessUniqueId, RemoteIP, RemotePort
+| join kind=inner (starts) on DeviceId,key
+| where Timestamp between (started .. (started + 5m))
+| project Timestamp, DeviceId, ReportId, DeviceName, parent, child, RemoteIP, RemotePort

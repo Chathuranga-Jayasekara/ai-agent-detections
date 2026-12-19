@@ -1,0 +1,6 @@
+DeviceFileEvents
+| where ActionType in ("FileCreated","FileModified","FileRenamed")
+| where FileName in~ ("litellm_init.pth","cook.pth","cook.py","sitecustomize.py")
+| where FolderPath contains "site-packages" or FolderPath contains "dist-packages"
+| where FileName in~ ("litellm_init.pth","cook.pth") or FolderPath contains "litellm"
+| project Timestamp, DeviceId, ReportId, DeviceName, ActionType, FileName, FolderPath, SHA256, InitiatingProcessFileName

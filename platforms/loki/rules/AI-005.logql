@@ -1,0 +1,1 @@
+{job="ai-audit"} | json | __error__="" | ai_schema="ai1" | ai_action="send_output" | ai_result="success" | ai_signal="prompt_canary" | ai_boundary="external"

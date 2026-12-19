@@ -1,0 +1,1 @@
+SELECT starttime, "ai_org", "ai_event_id", "ai_actor", "ai_run" FROM events WHERE "ai_schema" = 'ai1' AND "ai_action" = 'register_tool' AND "ai_result" = 'success' AND "ai_protocol" = 'mcp' AND "ai_binding" = 'mismatch' AND "ai_object" = 'input_schema' LAST 10 MINUTES

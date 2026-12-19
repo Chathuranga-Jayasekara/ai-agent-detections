@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115042" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^read_file$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^assistant_store$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <field name="ai_class" type="pcre2">^credential$</field>
+    <description>AI-042 Unknown process read an assistant credential store</description>
+    <group>ai_audit,ai_egress,</group>
+  </rule>
+</group>

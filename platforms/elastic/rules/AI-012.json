@@ -1,0 +1,32 @@
+{
+  "rule_id": "b313f6d9-6c5f-5d9d-922a-80a24d6c8aae",
+  "name": "AI-012 Approved and executed tool arguments differ",
+  "description": "Canonical execution parameters differ from the consented payload for the same request.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"invoke_tool\" and ai_result:\"success\" and ai_approval:\"granted\" and ai_binding:\"mismatch\"",
+  "severity": "critical",
+  "risk_score": 92,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-012",
+    "tool"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/"
+  ],
+  "false_positives": [
+    "A gateway inserted defaults after the consent digest was computed."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Inspect canonicalization and target identifiers. Preserve both approval and execution digests."
+}

@@ -1,0 +1,378 @@
+{
+  "model": {
+    "title": "Malicious ML models discovered on Hugging Face platform",
+    "url": "https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face"
+  },
+  "post": {
+    "title": "OpenSSF MAL-2025-47604 · postmark-mcp",
+    "url": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/npm/postmark-mcp/MAL-2025-47604.json"
+  },
+  "ghsa": {
+    "title": "Malicious code in @ifasn/ms-doc-mcp (npm) · GHSA-556m-xfwj-7wff",
+    "url": "https://github.com/advisories/GHSA-556m-xfwj-7wff"
+  },
+  "lit": {
+    "title": "LiteLLM and Telnyx compromised on PyPI: Tracing the TeamPCP supply chain campaign",
+    "url": "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/"
+  },
+  "mslit": {
+    "title": "Inside the LiteLLM 1.107.0 supply chain compromise: Credential theft through Python startup hooks",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/"
+  },
+  "cursor": {
+    "title": "Security notice — malicious version of Anthropic.claude-code (2.1.312 and 2.1.313) identified in the Cursor VS Code Extension Marketplace · Cursor",
+    "url": "https://cursor.com/blog/claude-code-extension-security-notice"
+  },
+  "mscursor": {
+    "title": "Inside a malicious Claude Code-branded extension and its persistent SSH backdoor",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/"
+  },
+  "claw1": {
+    "title": "Inside the 'clawdhub' Malicious Campaign: AI Agent Skills Drop Reverse Shells on OpenClaw Marketplace",
+    "url": "https://snyk.io/articles/clawdhub-malicious-campaign-ai-agent-skills/"
+  },
+  "claw2": {
+    "title": "DeepSeek-Claw: OpenClaw Skill Drops Remcos RAT & GhostLoader",
+    "url": "https://www.zscaler.com/blogs/security-research/malicious-openclaw-skill-distributes-remcos-rat-and-ghostloader"
+  },
+  "ghost": {
+    "title": "How Fake OpenClaw Installers Spread GhostSocks Malware",
+    "url": "https://www.huntress.com/blog/openclaw-github-ghostsocks-infostealer"
+  },
+  "u42": {
+    "title": "OpenClaw’s Skill Marketplace and the Emerging AI Supply Chain Threat",
+    "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/"
+  },
+  "u42ext": {
+    "title": "That AI Extension Helping You Write Emails? It’s Reading Them First",
+    "url": "https://unit42.paloaltonetworks.com/high-risk-gen-ai-browser-extensions/"
+  },
+  "promptspy": {
+    "title": "PromptSpy ushers in the era of Android threats using GenAI",
+    "url": "https://www.welivesecurity.com/en/eset-research/promptspy-ushers-in-era-android-threats-using-genai/"
+  },
+  "agents": {
+    "title": "Threat actors use agentic AI tooling to find and abuse exposed secrets",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/"
+  },
+  "dd": {
+    "title": "Malicious Coding Agent Skills and the Risk of Dynamic Context",
+    "url": "https://securitylabs.datadoghq.com/articles/malicious-skills-supply-chain-risks-in-coding-agents-with-dynamic-context/"
+  },
+  "dd2": {
+    "title": "Before the first prompt: Code execution paths in trusted coding-agent projects",
+    "url": "https://securitylabs.datadoghq.com/articles/coding-agent-project-trust-code-execution-before-first-prompt/"
+  },
+  "s1": {
+    "title": "SentinelLabs · LLM-enabled malware samples",
+    "url": "https://www.sentinelone.com/labs/prompts-as-code-embedded-keys-the-hunt-for-llm-enabled-malware/"
+  },
+  "s2": {
+    "title": "The State of AI-Enabled Malware August 2026: From Brand Abuse to Agentic Execution",
+    "url": "https://unit42.paloaltonetworks.com/ai-enabled-malware-analysis/"
+  },
+  "gt": {
+    "title": "GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools"
+  },
+  "googleai": {
+    "title": "GTIG AI Threat Tracker: From Prompting to Autonomy – The Evolution of Adversarial AI",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+  },
+  "google2": {
+    "title": "GTIG AI Threat Tracker: Distillation, Experimentation, and (Continued) Integration of AI for Adversarial Use",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use"
+  },
+  "p1": {
+    "title": "Malicious code in @antv/mcp-server-antv (npm) · GHSA-p6wc-j7x7-ff3v",
+    "url": "https://github.com/advisories/GHSA-p6wc-j7x7-ff3v"
+  },
+  "p2": {
+    "title": "Malicious code in claude-all-config (npm) · GHSA-6353-97m9-6cpx",
+    "url": "https://github.com/advisories/GHSA-6353-97m9-6cpx"
+  },
+  "p3": {
+    "title": "Malicious code in zotero-mcp-server (PyPI) · GHSA-997x-r2vh-w8r5",
+    "url": "https://github.com/advisories/GHSA-997x-r2vh-w8r5"
+  },
+  "p4": {
+    "title": "Malicious code in claude-utils (PyPI) · GHSA-rgcw-2wxx-4x2f",
+    "url": "https://github.com/advisories/GHSA-rgcw-2wxx-4x2f"
+  },
+  "p5": {
+    "title": "Malicious code in claude-code-base-action (npm) · GHSA-3x98-842h-2764",
+    "url": "https://github.com/advisories/GHSA-3x98-842h-2764"
+  },
+  "p6": {
+    "title": "Malicious code in @elvatis_com/openclaw-cli-bridge-elvatis (npm) · GHSA-572g-667h-f7mc",
+    "url": "https://github.com/advisories/GHSA-572g-667h-f7mc"
+  },
+  "p7": {
+    "title": "Malicious code in @vapi-ai/server-sdk (npm) · GHSA-8m2w-rq7p-jw7q",
+    "url": "https://github.com/advisories/GHSA-8m2w-rq7p-jw7q"
+  },
+  "p8": {
+    "title": "Malicious code in @xiaohhhh1/canvas-agent (npm) · GHSA-29wq-c378-jw6v",
+    "url": "https://github.com/advisories/GHSA-29wq-c378-jw6v"
+  },
+  "p9": {
+    "title": "Malicious code in @whalent/agent-core (npm) · GHSA-m58h-v643-jmmw",
+    "url": "https://github.com/advisories/GHSA-m58h-v643-jmmw"
+  },
+  "llm1": {
+    "title": "LLMRisks Archive - OWASP Gen AI Security Project",
+    "url": "https://genai.owasp.org/llm-top-10/"
+  },
+  "ow": {
+    "title": "Agentic Applications 2026 Archive - OWASP Gen AI Security Project",
+    "url": "https://genai.owasp.org/agentic-applications-2026/"
+  },
+  "agent10": {
+    "title": "ASI10: Rogue Agents - OWASP Gen AI Security Project",
+    "url": "https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/"
+  },
+  "mcpdoc_1": {
+    "title": "Tools - Model Context Protocol",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  },
+  "agentms": {
+    "title": "Detect and investigate threats to AI agents using Microsoft Defender (Preview) - Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection"
+  },
+  "agenttable": {
+    "title": "AgentsInfo table in the advanced hunting schema - Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-agentsinfo-table"
+  },
+  "aws": {
+    "title": "Monitor Amazon Bedrock API calls using CloudTrail - Amazon Bedrock",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html"
+  },
+  "gdu": {
+    "title": "GuardDuty AI Protection finding types - Amazon GuardDuty",
+    "url": "https://docs.aws.amazon.com/guardduty/latest/ug/findings-ai-protection.html"
+  },
+  "awsb": {
+    "title": "DeleteGuardrail - Amazon Bedrock",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteGuardrail.html"
+  },
+  "awsb_1": {
+    "title": "DeleteModelInvocationLoggingConfiguration - Amazon Bedrock",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteModelInvocationLoggingConfiguration.html"
+  },
+  "shield": {
+    "title": "Text Operations - Shield Prompt - REST API (Azure Azure AI Services)",
+    "url": "https://learn.microsoft.com/en-us/rest/api/contentsafety/text-operations/shield-prompt?view=rest-contentsafety-2024-09-01"
+  },
+  "arm": {
+    "title": "Microsoft.SecurityInsights/alertRules - Bicep, ARM template & Terraform AzAPI reference",
+    "url": "https://learn.microsoft.com/en-us/azure/templates/microsoft.securityinsights/alertrules"
+  },
+  "typed": {
+    "title": "Create custom detection rules in Microsoft Defender XDR - Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules"
+  },
+  "kusto": {
+    "title": "Add or Delete Tables and Columns in Azure Monitor Logs - Azure Monitor",
+    "url": "https://learn.microsoft.com/azure/azure-monitor/logs/create-custom-table"
+  },
+  "mde1_2": {
+    "title": "DeviceNetworkEvents table in the advanced hunting schema - Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table"
+  },
+  "mde2_2": {
+    "title": "DeviceFileEvents table in the advanced hunting schema - Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table"
+  },
+  "mde3": {
+    "title": "DeviceProcessEvents table in the advanced hunting schema - Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table"
+  },
+  "azcloud": {
+    "title": "CloudAppEvents table in the advanced hunting schema - Microsoft Defender XDR",
+    "url": "https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-cloudappevents-table"
+  },
+  "awschema_1": {
+    "title": "Azure Monitor Logs reference - AWSCloudTrail - Azure Monitor",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/AWSCloudTrail"
+  },
+  "ollapi": {
+    "title": "Delete a model - Ollama",
+    "url": "https://docs.ollama.com/api/delete"
+  },
+  "sigma2": {
+    "title": "Sigma Rules Specification",
+    "url": "https://sigmahq.io/sigma-specification/specification/sigma-rules-specification.html"
+  },
+  "yara": {
+    "title": "Meta section syntax",
+    "url": "https://docs.cloud.google.com/chronicle/docs/yara-l/meta-syntax"
+  },
+  "ys": {
+    "title": "Detect off additional fields in Yara-L",
+    "url": "https://security.googlecloudcommunity.com/google-security-operations-2/detect-off-additional-fields-in-yara-l-51"
+  },
+  "spl": {
+    "title": "Configure alerts in savedsearches.conf",
+    "url": "https://help.splunk.com/en/splunk-enterprise/alert-and-respond/alerting-manual/10.4/manual-alert-configuration-with-.conf-files/configure-alerts-in-savedsearches.conf"
+  },
+  "elastic_1": {
+    "title": "Create a detection rule",
+    "url": "https://www.elastic.co/docs/api/kibana/operation/operation-createrule"
+  },
+  "elastic": {
+    "title": "Import detection rules",
+    "url": "https://www.elastic.co/docs/api/kibana/v8/operation/operation-importrules"
+  },
+  "open_1": {
+    "title": "Boolean query",
+    "url": "https://docs.opensearch.org/latest/query-dsl/compound/bool/"
+  },
+  "waz": {
+    "title": "Rules Syntax - Ruleset XML syntax · Wazuh documentation",
+    "url": "https://documentation.wazuh.com/current/user-manual/ruleset/ruleset-xml-syntax/rules.html"
+  },
+  "sumo_1": {
+    "title": "where Search Operator",
+    "url": "https://www.sumologic.com/help/docs/search/search-query-language/search-operators/where/"
+  },
+  "qradar": {
+    "title": "Quotation marks",
+    "url": "https://www.ibm.com/docs/en/qradar-on-cloud?topic=structure-quotation-marks"
+  },
+  "cortex": {
+    "title": "XQL language features",
+    "url": "https://docs-cortex.paloaltonetworks.com/r/Cortex-XSIAM/Cortex-XSIAM-3.x-Documentation/XQL-language-features?contentId=yAHnZk5BohFbqoFZb75xTw"
+  },
+  "crowd": {
+    "title": "Query Language Syntax",
+    "url": "https://library.humio.com/crowdstrike-query-language/syntax.html"
+  },
+  "gray": {
+    "title": "Search Syntax Reference",
+    "url": "https://go2docs.graylog.org/current/making_sense_of_your_log_data/search_syntax_reference.htm"
+  },
+  "datadog": {
+    "title": "Log Search Syntax",
+    "url": "https://docs.datadoghq.com/logs/explorer/search_syntax/"
+  },
+  "awslog": {
+    "title": "CloudWatch Logs Insights language query syntax - Amazon CloudWatch Logs",
+    "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html"
+  },
+  "logs": {
+    "title": "Logging query language",
+    "url": "https://docs.cloud.google.com/logging/docs/view/logging-query-language"
+  },
+  "loki": {
+    "title": "Query Loki",
+    "url": "https://grafana.com/docs/loki/latest/query/"
+  },
+  "pw": {
+    "title": "PowerQueries - Best Practices – DataSet Customer Portal",
+    "url": "https://support.dataset.com/hc/en-us/articles/360058669834-PowerQueries-Best-Practices"
+  },
+  "axiom": {
+    "title": "where",
+    "url": "https://axiom.co/docs/apl/tabular-operators/where-operator"
+  },
+  "coralogix": {
+    "title": "source",
+    "url": "https://coralogix.com/docs/dataprime/language-reference/commands-reference/sources/source/"
+  },
+  "sql": {
+    "title": "JOIN",
+    "url": "https://docs.snowflake.com/en/en/sql-reference/constructs/join"
+  },
+  "ot2": {
+    "title": "semantic-conventions/docs/registry/attributes/gen-ai.md at main · open-telemetry/semantic-conventions · GitHub",
+    "url": "https://github.com/open-telemetry/semantic-conventions/blob/main/docs/registry/attributes/gen-ai.md"
+  },
+  "opull": {
+    "url": "https://docs.ollama.com/api/pull",
+    "title": "Pull a model - Ollama"
+  },
+  "opush": {
+    "url": "https://docs.ollama.com/api/push",
+    "title": "Push a model - Ollama"
+  },
+  "ocreate": {
+    "url": "https://docs.ollama.com/api/create",
+    "title": "Create a model - Ollama"
+  },
+  "corf": {
+    "url": "https://coralogix.com/docs/dataprime/language-reference/commands-reference/filter/",
+    "title": "filter"
+  },
+  "lq": {
+    "url": "https://grafana.com/docs/loki/latest/query/log_queries/",
+    "title": "Log queries"
+  },
+  "senapi": {
+    "url": "https://learn.microsoft.com/en-us/samples/azure/azure-quickstart-templates/sentinel-scheduled-analytics-rule/",
+    "title": "Creates a new Microsoft Sentinel Scheduled Analytics Rule - Code Samples"
+  },
+  "guardenv": {
+    "url": "https://docs.aws.amazon.com/eventbridge/latest/ref/events-ref-guardduty.html",
+    "title": "Amazon GuardDuty events - Amazon EventBridge"
+  },
+  "leql": {
+    "title": "Example Queries",
+    "url": "https://docs.rapid7.com/insightidr/example-queries/"
+  },
+  "dql": {
+    "title": "Use DQL queries — Dynatrace Docs",
+    "url": "https://docs.dynatrace.com/docs/platform/grail/dynatrace-query-language/dql-guide"
+  },
+  "lr": {
+    "title": "Lucene Search Syntax",
+    "url": "https://docs.logrhythm.com/lrsiem/docs/lucene-search-syntax"
+  },
+  "toolp": {
+    "title": "MCP Tool Poisoning",
+    "url": "https://community.owasp.org/attacks/MCP_Tool_Poisoning"
+  },
+  "gd1": {
+    "title": "Processing GuardDuty findings with Amazon EventBridge - Amazon GuardDuty",
+    "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html"
+  },
+  "faba": {
+    "title": "Understand Fabric data agent activity with Microsoft Agent 365 - Microsoft Fabric",
+    "url": "https://learn.microsoft.com/en-us/fabric/data-science/fabric-data-agent-agent-365-observability"
+  },
+  "entr": {
+    "title": "Azure Monitor Logs reference - AADServicePrincipalSignInLogs - Azure Monitor",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/AADServicePrincipalSignInLogs"
+  },
+  "sysm": {
+    "title": "Sysmon - Sysinternals",
+    "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+  },
+  "sigmat": {
+    "title": "Sigma Taxonomy",
+    "url": "https://sigmahq.io/sigma-specification/specification/sigma-appendix-taxonomy.html"
+  },
+  "eql": {
+    "title": "EQL syntax reference",
+    "url": "https://www.elastic.co/docs/reference/query-languages/eql/eql-syntax"
+  },
+  "olp": {
+    "title": "Local FAQ - Ollama",
+    "url": "https://docs.ollama.com/faq"
+  },
+  "mapps": {
+    "title": "Microsoft Entra authentication & authorization error codes - Microsoft identity platform",
+    "url": "https://learn.microsoft.com/en-us/azure/active-directory/develop/reference-aadsts-error-codes"
+  },
+  "endp": {
+    "title": "Connection to Common Large Language Model Endpoints",
+    "url": "https://www.elastic.co/guide/en/security/current/prebuilt-rule-8-19-21-connection-to-common-large-language-model-endpoints.html"
+  },
+  "yadditional": {
+    "title": "Google SecOps UDM search syntax",
+    "url": "https://docs.cloud.google.com/chronicle/docs/investigation/search-syntax-reference?hl=en"
+  },
+  "elasticqq": {
+    "title": "Kibana Query Language (KQL) - Kibana",
+    "url": "https://www.elastic.co/docs/explore-analyze/query-filter/languages/kql"
+  }
+}

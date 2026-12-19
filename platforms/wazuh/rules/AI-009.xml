@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115009" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^publish_decision$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_validation" type="pcre2">^failed$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <description>AI-009 External decision published after failed grounding check</description>
+    <group>ai_audit,ai_output,</group>
+  </rule>
+</group>

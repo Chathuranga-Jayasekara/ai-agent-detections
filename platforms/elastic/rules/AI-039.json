@@ -1,0 +1,33 @@
+{
+  "rule_id": "3bd97159-1ba7-52d1-a982-2288558f113e",
+  "name": "AI-039 Agent sent restricted data to an unapproved external service",
+  "description": "A destination policy and independent classification both indicate an unauthorized data route.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"transfer\" and ai_result:\"success\" and ai_class:\"restricted\" and ai_boundary:\"external\" and ai_trust:\"unapproved\" and ai_origin:\"agent\"",
+  "severity": "critical",
+  "risk_score": 92,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-039",
+    "egress"
+  ],
+  "references": [
+    "https://securitylabs.datadoghq.com/articles/malicious-skills-supply-chain-risks-in-coding-agents-with-dynamic-context/",
+    "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/npm/postmark-mcp/MAL-2025-47604.json"
+  ],
+  "false_positives": [
+    "A newly contracted data processor is missing from the inventory."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Confirm transmitted bytes and classification. Identify the destination owner and start the data exposure process."
+}

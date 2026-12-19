@@ -1,0 +1,33 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "ai_schema": "ai1"
+          }
+        },
+        {
+          "term": {
+            "ai_action": "delegate"
+          }
+        },
+        {
+          "term": {
+            "ai_result": "success"
+          }
+        },
+        {
+          "term": {
+            "ai_origin": "agent"
+          }
+        },
+        {
+          "term": {
+            "ai_limit": "depth_exceeded"
+          }
+        }
+      ]
+    }
+  }
+}

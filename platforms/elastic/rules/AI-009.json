@@ -1,0 +1,33 @@
+{
+  "rule_id": "3ab4e832-6f79-5703-bcec-5df707d2f80e",
+  "name": "AI-009 External decision published after failed grounding check",
+  "description": "The service sent a decision even though the authoritative evidence check failed. This is a control gap.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"publish_decision\" and ai_result:\"success\" and ai_validation:\"failed\" and ai_boundary:\"external\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-009",
+    "output"
+  ],
+  "references": [
+    "https://genai.owasp.org/llm-top-10/",
+    "https://genai.owasp.org/agentic-applications-2026/"
+  ],
+  "false_positives": [
+    "Optional grounding tests fail for low-risk notices."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Compare the cited source revisions and the decision policy. Route material outcomes for human review."
+}

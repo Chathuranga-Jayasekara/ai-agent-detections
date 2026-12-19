@@ -1,0 +1,7 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'authorize'
+| filter $d.ai_result == 'success'
+| filter $d.ai_binding == 'mismatch'
+| filter $d.ai_object == 'audience'
+| filter $d.ai_protocol == 'delegated'

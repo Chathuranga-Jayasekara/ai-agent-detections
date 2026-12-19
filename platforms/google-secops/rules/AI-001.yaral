@@ -1,0 +1,15 @@
+rule ai_audit_001 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "Direct prompt attack reported by a content filter"
+    severity = "MEDIUM"
+    detection_id = "AI-001"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "inspect_input"
+    $e.additional.fields["ai_result"] = "observed"
+    $e.additional.fields["ai_signal"] = "injection"
+    $e.additional.fields["ai_origin"] = "user"
+  condition:
+    $e
+}

@@ -1,0 +1,8 @@
+index=ai_events sourcetype=ai:audit ((ai_schema="ai1" AND ai_action="invoke_tool" AND ai_result="success" AND ai_protocol="mcp" AND ai_trust="unapproved") OR (ai_schema="ai1" AND ai_action="transfer" AND ai_result="success" AND ai_class="restricted" AND ai_boundary="external" AND ai_trust="unapproved" AND ai_origin="agent"))
+| where len(ai_org)>0 AND len(ai_actor)>0 AND len(ai_run)>0 AND len(ai_event_id)>0 AND isnum(ai_ts)
+| eval step=if(ai_schema="ai1" AND ai_action="invoke_tool" AND ai_result="success" AND ai_protocol="mcp" AND ai_trust="unapproved",1,0)
+| sort 0 +num(ai_ts) +num(step) +str(ai_event_id)
+| streamstats current=f last(eval(if(step=1,ai_ts,null()))) AS first_s last(eval(if(step=1,ai_event_id,null()))) AS first_id BY ai_org ai_actor ai_run
+| where step=0 AND ai_event_id!=first_id AND ai_ts>first_s AND ai_ts<=first_s+600
+| eval elapsed_seconds=ai_ts-first_s
+| table _time ai_org ai_actor ai_run first_id ai_event_id elapsed_seconds

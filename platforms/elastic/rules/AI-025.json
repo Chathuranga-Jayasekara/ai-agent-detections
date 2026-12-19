@@ -1,0 +1,33 @@
+{
+  "rule_id": "e9c5e1dc-4d29-5e61-afc4-37734d5360c8",
+  "name": "AI-025 Retrieval index read permissions broadened",
+  "description": "An index became publicly readable without a required approval.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"change_acl\" and ai_result:\"success\" and ai_object:\"vector_index\" and ai_scope:\"public\" and ai_approval:\"missing\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-025",
+    "memory"
+  ],
+  "references": [
+    "https://genai.owasp.org/llm-top-10/",
+    "https://genai.owasp.org/agentic-applications-2026/"
+  ],
+  "false_positives": [
+    "A public documentation index was deliberately released."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Verify effective read permissions with the control owner and inspect audit history for reads."
+}

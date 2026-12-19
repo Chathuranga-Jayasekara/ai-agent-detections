@@ -1,0 +1,29 @@
+title: Bedrock guardrail deletion accepted
+id: 4524af1c-b15d-5f87-84b8-7a081074b6b7
+status: experimental
+description: A Bedrock guardrail or version deletion completed without a reported API error.
+references:
+- https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html
+- https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteGuardrail.html
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: delete_guardrail
+    ai_result: success
+    ai_object: bedrock
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- An old version was pruned after migration.
+level: medium

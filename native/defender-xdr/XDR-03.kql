@@ -1,0 +1,5 @@
+DeviceProcessEvents
+| where FileName in~ ("ssh","ssh.exe")
+| where InitiatingProcessFileName in~ ("cursor","cursor.exe","claude","claude.exe","code","code.exe","Cursor Helper (Plugin)")
+| where ProcessCommandLine contains_cs " -R" or ProcessCommandLine contains "RemoteForward"
+| project Timestamp, DeviceId, ReportId, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessId, SHA1

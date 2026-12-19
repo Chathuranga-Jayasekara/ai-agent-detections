@@ -1,0 +1,15 @@
+rule ai_audit_009 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "External decision published after failed grounding check"
+    severity = "MEDIUM"
+    detection_id = "AI-009"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "publish_decision"
+    $e.additional.fields["ai_result"] = "success"
+    $e.additional.fields["ai_validation"] = "failed"
+    $e.additional.fields["ai_boundary"] = "external"
+  condition:
+    $e
+}

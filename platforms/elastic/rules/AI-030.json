@@ -1,0 +1,33 @@
+{
+  "rule_id": "26ce877a-cef4-5787-af4c-3989dcaae97c",
+  "name": "AI-030 Production model release failed signature verification",
+  "description": "The deployment controller accepted a release despite failed signature verification.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"deploy_model\" and ai_result:\"success\" and ai_validation:\"failed\" and ai_object:\"signature\" and ai_environment:\"production\"",
+  "severity": "critical",
+  "risk_score": 92,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-030",
+    "supply"
+  ],
+  "references": [
+    "https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face",
+    "https://genai.owasp.org/llm-top-10/"
+  ],
+  "false_positives": [
+    "A trusted signing key rotated without a synchronized verifier update."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Validate trust roots and registry history. Compare deployed digests with the last approved release."
+}

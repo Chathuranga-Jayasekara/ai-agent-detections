@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115048" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^provider_finding$</field>
+    <field name="ai_result" type="pcre2">^observed$</field>
+    <field name="ai_signal" type="pcre2">^direct_injection$</field>
+    <field name="ai_object" type="pcre2">^guardduty$</field>
+    <description>AI-048 GuardDuty reported a direct prompt attack</description>
+    <group>ai_audit,ai_control,</group>
+  </rule>
+</group>

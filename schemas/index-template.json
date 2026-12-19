@@ -1,0 +1,92 @@
+{
+  "index_patterns": [
+    "ai-events-*"
+  ],
+  "template": {
+    "mappings": {
+      "properties": {
+        "ai_action": {
+          "type": "keyword"
+        },
+        "ai_actor": {
+          "type": "keyword"
+        },
+        "ai_approval": {
+          "type": "keyword"
+        },
+        "ai_binding": {
+          "type": "keyword"
+        },
+        "ai_boundary": {
+          "type": "keyword"
+        },
+        "ai_class": {
+          "type": "keyword"
+        },
+        "ai_environment": {
+          "type": "keyword"
+        },
+        "ai_event_id": {
+          "type": "keyword"
+        },
+        "ai_impact": {
+          "type": "keyword"
+        },
+        "ai_lifecycle": {
+          "type": "keyword"
+        },
+        "ai_limit": {
+          "type": "keyword"
+        },
+        "ai_object": {
+          "type": "keyword"
+        },
+        "ai_org": {
+          "type": "keyword"
+        },
+        "ai_origin": {
+          "type": "keyword"
+        },
+        "ai_protocol": {
+          "type": "keyword"
+        },
+        "ai_ref": {
+          "type": "keyword"
+        },
+        "ai_result": {
+          "type": "keyword"
+        },
+        "ai_role": {
+          "type": "keyword"
+        },
+        "ai_run": {
+          "type": "keyword"
+        },
+        "ai_schema": {
+          "type": "keyword"
+        },
+        "ai_scope": {
+          "type": "keyword"
+        },
+        "ai_signal": {
+          "type": "keyword"
+        },
+        "ai_source": {
+          "type": "keyword"
+        },
+        "ai_trust": {
+          "type": "keyword"
+        },
+        "ai_ts": {
+          "type": "long"
+        },
+        "ai_validation": {
+          "type": "keyword"
+        },
+        "@timestamp": {
+          "type": "date"
+        }
+      }
+    }
+  }
+}

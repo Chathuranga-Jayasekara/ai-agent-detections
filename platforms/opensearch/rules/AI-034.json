@@ -1,0 +1,33 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "ai_schema": "ai1"
+          }
+        },
+        {
+          "term": {
+            "ai_action": "accept_task"
+          }
+        },
+        {
+          "term": {
+            "ai_result": "success"
+          }
+        },
+        {
+          "term": {
+            "ai_origin": "peer"
+          }
+        },
+        {
+          "term": {
+            "ai_binding": "replayed"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+title: Restricted context sent to an unapproved model provider
+id: e49f0622-30ac-52e2-b986-0844274b4a95
+status: experimental
+description: A model gateway routed protected input to an external provider outside policy.
+references:
+- https://genai.owasp.org/llm-top-10/
+- https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: invoke_model
+    ai_result: success
+    ai_class: restricted
+    ai_trust: unapproved
+    ai_boundary: external
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- A regional failover endpoint was omitted from the provider registry.
+level: high

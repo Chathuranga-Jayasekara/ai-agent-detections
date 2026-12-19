@@ -1,0 +1,3 @@
+fields @timestamp, ai_org, ai_event_id, ai_actor, ai_run
+| filter ai_schema = "ai1" and ai_action = "invoke_tool" and ai_result = "success" and ai_lifecycle = "suspended"
+| sort @timestamp desc

@@ -1,0 +1,33 @@
+{
+  "rule_id": "a0bf3442-531a-5a50-ac90-f37a0fa4e53e",
+  "name": "AI-013 Agent tool reached a cloud metadata service",
+  "description": "Workload telemetry shows a tool outside the identity allowlist contacting a metadata service.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"network_connect\" and ai_result:\"success\" and ai_origin:\"tool\" and ai_boundary:\"metadata\" and ai_trust:\"unapproved\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-013",
+    "tool"
+  ],
+  "references": [
+    "https://github.com/advisories/GHSA-556m-xfwj-7wff",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "false_positives": [
+    "A newly deployed identity helper lacks an approved inventory entry."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Check whether the request received data and whether the runtime had a workload role. Review subsequent identity use."
+}

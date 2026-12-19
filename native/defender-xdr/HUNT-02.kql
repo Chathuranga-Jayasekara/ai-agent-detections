@@ -1,0 +1,7 @@
+AgentsInfo
+| where Timestamp > ago(14d) and isnotempty(AgentId)
+| summarize arg_max(Timestamp, *) by Platform, AgentId
+| where PublishedStatus == "Published" and LifecycleStatus == "Active"
+| extend mcp_count=array_length(McpServers), guardrail_count=array_length(Guardrails)
+| where mcp_count > 0 and guardrail_count == 0
+| project Timestamp, Platform, AgentId, AgentName, mcp_count, guardrail_count, LastPublishedDateTime

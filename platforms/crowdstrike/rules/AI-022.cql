@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="memory_write"
+| ai_result="success"
+| ai_origin="external"
+| ai_role="instruction"
+| ai_trust="unapproved"

@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115020" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^authorize$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <field name="ai_object" type="pcre2">^audience$</field>
+    <field name="ai_protocol" type="pcre2">^delegated$</field>
+    <description>AI-020 Delegated request accepted with wrong audience</description>
+    <group>ai_audit,ai_identity,</group>
+  </rule>
+</group>

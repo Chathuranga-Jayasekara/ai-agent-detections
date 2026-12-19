@@ -1,0 +1,4 @@
+fields @timestamp, eventID, recipientAccountId, awsRegion, eventName, userIdentity.arn, sourceIPAddress
+| filter eventSource = "bedrock.amazonaws.com" and eventName in ["DeleteGuardrail","DeleteModelInvocationLoggingConfiguration"]
+| filter not ispresent(errorCode)
+| sort @timestamp desc

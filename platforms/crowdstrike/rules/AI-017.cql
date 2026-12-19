@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="send_mail"
+| ai_result="success"
+| ai_origin="tool"
+| ai_boundary="external"
+| ai_binding="mismatch"

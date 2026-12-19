@@ -1,0 +1,29 @@
+title: Repeated delegation ID accepted twice
+id: 20f170e7-a9c8-5cde-a004-8b640d4df0a0
+status: experimental
+description: The receiver accepted a previously consumed request identifier under the same principal.
+references:
+- https://genai.owasp.org/agentic-applications-2026/
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: accept_task
+    ai_result: success
+    ai_origin: peer
+    ai_binding: replayed
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- An allowed retry used the same ID after a timeout.
+level: high

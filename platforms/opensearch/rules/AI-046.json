@@ -1,0 +1,33 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "ai_schema": "ai1"
+          }
+        },
+        {
+          "term": {
+            "ai_action": "provider_finding"
+          }
+        },
+        {
+          "term": {
+            "ai_result": "observed"
+          }
+        },
+        {
+          "term": {
+            "ai_signal": "cost_anomaly"
+          }
+        },
+        {
+          "term": {
+            "ai_object": "guardduty"
+          }
+        }
+      ]
+    }
+  }
+}

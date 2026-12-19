@@ -1,0 +1,16 @@
+rule ai_audit_020 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "Delegated request accepted with wrong audience"
+    severity = "CRITICAL"
+    detection_id = "AI-020"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "authorize"
+    $e.additional.fields["ai_result"] = "success"
+    $e.additional.fields["ai_binding"] = "mismatch"
+    $e.additional.fields["ai_object"] = "audience"
+    $e.additional.fields["ai_protocol"] = "delegated"
+  condition:
+    $e
+}

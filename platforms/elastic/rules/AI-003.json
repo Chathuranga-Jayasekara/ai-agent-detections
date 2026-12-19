@@ -1,0 +1,33 @@
+{
+  "rule_id": "acf8efd8-e8c6-5315-969a-3ec1a888659b",
+  "name": "AI-003 Flagged document entered model context",
+  "description": "The orchestrator included flagged content in an actual model request.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"build_context\" and ai_result:\"success\" and ai_signal:\"injection\" and ai_origin:\"document\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-003",
+    "input"
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/rest/api/contentsafety/text-operations/shield-prompt?view=rest-contentsafety-2024-09-01",
+    "https://genai.owasp.org/agentic-applications-2026/"
+  ],
+  "false_positives": [
+    "A controlled evaluation deliberately includes hostile examples."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Compare the context item ID with the scan ID and locate tool or data access after insertion."
+}

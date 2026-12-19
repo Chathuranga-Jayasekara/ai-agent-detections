@@ -1,0 +1,5 @@
+ai_schema="ai1"
+| ai_action="send_output"
+| ai_result="success"
+| ai_class="credential"
+| ai_boundary="external"

@@ -1,0 +1,5 @@
+DeviceFileEvents
+| where ActionType in ("FileCreated","FileModified","FileRenamed")
+| where FileName in~ (".mcp.json","mcp.json","claude_desktop_config.json","SKILL.md","AGENTS.md","CLAUDE.md")
+| where InitiatingProcessFileName in~ ("winword.exe","excel.exe","outlook.exe","wscript.exe","cscript.exe","mshta.exe")
+| project Timestamp, DeviceId, ReportId, DeviceName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessAccountName

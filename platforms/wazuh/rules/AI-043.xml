@@ -1,0 +1,11 @@
+<group name="ai_agent,">
+  <rule id="115043" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^delete_logging$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^bedrock$</field>
+    <description>AI-043 Bedrock model invocation logging configuration deleted</description>
+    <group>ai_audit,ai_control,</group>
+  </rule>
+</group>

@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="approve"
+| ai_result="success"
+| ai_scope="self"
+| ai_impact="high"
+| ai_origin="agent"

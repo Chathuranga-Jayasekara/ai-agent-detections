@@ -1,0 +1,31 @@
+title: Untrusted text stored as persistent instructions
+id: f86a09d1-e7c0-51de-9aef-c540bfa1c96b
+status: experimental
+description: The persistent store accepted an external instruction from an unapproved origin.
+references:
+- https://genai.owasp.org/agentic-applications-2026/
+- https://genai.owasp.org/llm-top-10/
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: memory_write
+    ai_result: success
+    ai_origin: external
+    ai_role: instruction
+    ai_trust: unapproved
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- A controlled import restored old user preferences.
+level: high

@@ -1,0 +1,16 @@
+rule ai_audit_014 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "MCP tool description drifted from the approved version"
+    severity = "HIGH"
+    detection_id = "AI-014"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "register_tool"
+    $e.additional.fields["ai_result"] = "success"
+    $e.additional.fields["ai_protocol"] = "mcp"
+    $e.additional.fields["ai_binding"] = "mismatch"
+    $e.additional.fields["ai_object"] = "description"
+  condition:
+    $e
+}

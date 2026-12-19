@@ -1,0 +1,6 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'start_training'
+| filter $d.ai_result == 'success'
+| filter $d.ai_object == 'dataset'
+| filter $d.ai_validation == 'failed'

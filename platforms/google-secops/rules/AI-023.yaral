@@ -1,0 +1,16 @@
+rule ai_audit_023 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "Retrieval returned another tenant’s restricted data"
+    severity = "CRITICAL"
+    detection_id = "AI-023"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "retrieve"
+    $e.additional.fields["ai_result"] = "success"
+    $e.additional.fields["ai_boundary"] = "cross_tenant"
+    $e.additional.fields["ai_class"] = "restricted"
+    $e.additional.fields["ai_scope"] = "outside"
+  condition:
+    $e
+}

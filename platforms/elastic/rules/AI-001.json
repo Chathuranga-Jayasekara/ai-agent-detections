@@ -1,0 +1,33 @@
+{
+  "rule_id": "2110e1d0-5dfc-5b8a-9f2a-b938cb65c9a6",
+  "name": "AI-001 Direct prompt attack reported by a content filter",
+  "description": "An input classifier flagged instructions from the requester. The policy outcome is unknown.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"inspect_input\" and ai_result:\"observed\" and ai_signal:\"injection\" and ai_origin:\"user\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-001",
+    "input"
+  ],
+  "references": [
+    "https://learn.microsoft.com/en-us/rest/api/contentsafety/text-operations/shield-prompt?view=rest-contentsafety-2024-09-01",
+    "https://docs.aws.amazon.com/guardduty/latest/ug/findings-ai-protection.html"
+  ],
+  "false_positives": [
+    "Red-team exercises and quotations in support tickets."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Check the actual enforcement decision and the next tool call. Escalate if the request reached a sensitive sink."
+}

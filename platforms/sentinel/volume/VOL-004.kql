@@ -1,0 +1,8 @@
+AIEvents_CL
+| where ai_schema == "ai1" and ai_action == "delegate" and ai_result == "success" and ai_origin == "agent"
+| where isnotempty(ai_org) and isnotempty(ai_actor) and isnotempty(ai_source) and isnotempty(ai_event_id)
+| extend window_s=bin(tolong(ai_ts), 60)
+| where isnotnull(window_s)
+| distinct ai_org, ai_actor, ai_source, window_s, ai_event_id
+| summarize hits=count() by ai_org, ai_actor, ai_source, window_s
+| where hits >= 40

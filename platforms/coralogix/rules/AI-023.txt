@@ -1,0 +1,7 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'retrieve'
+| filter $d.ai_result == 'success'
+| filter $d.ai_boundary == 'cross_tenant'
+| filter $d.ai_class == 'restricted'
+| filter $d.ai_scope == 'outside'

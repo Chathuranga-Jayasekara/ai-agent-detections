@@ -1,0 +1,32 @@
+{
+  "rule_id": "d08d7a6e-2796-51c3-800f-0753d723f1cc",
+  "name": "AI-046 GuardDuty reported anomalous model token volume",
+  "description": "A provider finding indicates unusual token volume with related anomaly signals.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"provider_finding\" and ai_result:\"observed\" and ai_signal:\"cost_anomaly\" and ai_object:\"guardduty\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-046",
+    "control"
+  ],
+  "references": [
+    "https://docs.aws.amazon.com/guardduty/latest/ug/findings-ai-protection.html"
+  ],
+  "false_positives": [
+    "A legitimate load test or long-context batch workload."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Compare token spend and principal history with the change calendar. Check quotas and active jobs."
+}

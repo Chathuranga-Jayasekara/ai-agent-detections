@@ -1,0 +1,14 @@
+<group name="ai_agent,">
+  <rule id="115039" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^transfer$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_class" type="pcre2">^restricted$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <description>AI-039 Agent sent restricted data to an unapproved external service</description>
+    <group>ai_audit,ai_egress,</group>
+  </rule>
+</group>

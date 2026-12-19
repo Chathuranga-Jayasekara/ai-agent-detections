@@ -1,0 +1,14 @@
+let logins = AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(24h)
+| where isnotempty(ServicePrincipalId) and isnotempty(IPAddress) and isnotempty(AADTenantId)
+| extend status=tolower(tostring(ResultType))
+| project TimeGenerated, AADTenantId, ServicePrincipalId, IPAddress, status, AppId;
+let failures = logins
+| where status in ("7000215","7000222")
+| summarize failures=count(),latest_failure=max(TimeGenerated) by AADTenantId, ServicePrincipalId, IPAddress, bin(TimeGenerated,10m)
+| where failures >= 3;
+logins
+| where status in ("0","success")
+| join kind=inner (failures) on AADTenantId, ServicePrincipalId, IPAddress
+| where TimeGenerated > latest_failure and TimeGenerated <= latest_failure + 15m
+| project TimeGenerated, AADTenantId, AppId, ServicePrincipalId, IPAddress, failures, latest_failure

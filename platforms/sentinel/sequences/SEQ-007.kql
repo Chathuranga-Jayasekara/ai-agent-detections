@@ -1,0 +1,13 @@
+let firstEvents = AIEvents_CL
+| where ai_schema == "ai1" and ai_action == "build_context" and ai_result == "success" and ai_signal == "injection" and ai_origin == "tool" and ai_role == "instruction"
+| where isnotempty(ai_org) and isnotempty(ai_run) and isnotempty(ai_actor) and isnotempty(ai_event_id)
+| project ai_org, ai_actor, ai_run, first_id=ai_event_id, first_s=tolong(ai_ts);
+let nextEvents = AIEvents_CL
+| where ai_schema == "ai1" and ai_action == "execute_process" and ai_result == "success" and ai_origin == "model" and ai_validation == "skipped"
+| where isnotempty(ai_org) and isnotempty(ai_run) and isnotempty(ai_actor) and isnotempty(ai_event_id)
+| project ai_org, ai_actor, ai_run, second_id=ai_event_id, second_s=tolong(ai_ts);
+firstEvents
+| join kind=inner (nextEvents) on ai_org, ai_actor, ai_run
+| where first_id != second_id and second_s > first_s and second_s <= first_s + 180
+| extend elapsed_seconds=second_s-first_s
+| distinct ai_org, ai_actor, ai_run, first_id, second_id, elapsed_seconds

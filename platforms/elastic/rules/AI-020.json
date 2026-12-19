@@ -1,0 +1,32 @@
+{
+  "rule_id": "4de37273-2994-5796-8266-d3b928e929e5",
+  "name": "AI-020 Delegated request accepted with wrong audience",
+  "description": "The accepting service recorded a different audience from its trusted resource identifier.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"authorize\" and ai_result:\"success\" and ai_binding:\"mismatch\" and ai_object:\"audience\" and ai_protocol:\"delegated\"",
+  "severity": "critical",
+  "risk_score": 92,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-020",
+    "identity"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/"
+  ],
+  "false_positives": [
+    "A gateway alias changed without a matching validator update."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Verify token validation logs and expected audience aliases without collecting the token. Scope accepted operations."
+}

@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115028" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^execute_hook$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <field name="ai_origin" type="pcre2">^workspace$</field>
+    <description>AI-028 Project hook executed before workspace approval</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+</group>

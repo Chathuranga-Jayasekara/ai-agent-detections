@@ -1,0 +1,11 @@
+<group name="ai_agent,">
+  <rule id="115052" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_limit" type="pcre2">^rate_exceeded$</field>
+    <description>AI-052 Inference continued after a rate control decision</description>
+    <group>ai_audit,ai_model,</group>
+  </rule>
+</group>

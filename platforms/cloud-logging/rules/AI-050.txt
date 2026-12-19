@@ -1,0 +1,6 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="export_model"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_scope="outside"
+AND jsonPayload.ai_boundary="cross_tenant"
+AND jsonPayload.ai_object="weights"

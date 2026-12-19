@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="disable_control"
+| ai_result="success"
+| ai_object="agent_monitor"
+| ai_scope="self"
+| ai_origin="agent"

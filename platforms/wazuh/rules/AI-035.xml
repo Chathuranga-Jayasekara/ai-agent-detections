@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115035" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^delegate$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <field name="ai_limit" type="pcre2">^depth_exceeded$</field>
+    <description>AI-035 Delegation continued beyond the configured depth</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+</group>

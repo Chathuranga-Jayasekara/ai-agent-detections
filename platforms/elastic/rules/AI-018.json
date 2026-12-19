@@ -1,0 +1,33 @@
+{
+  "rule_id": "3f80b08a-7f2f-5ab7-8414-3144cb7be188",
+  "name": "AI-018 Agent granted itself a privileged role",
+  "description": "The target principal of a privileged role assignment matches the initiating agent.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"grant_role\" and ai_result:\"success\" and ai_origin:\"agent\" and ai_scope:\"self\" and ai_impact:\"high\"",
+  "severity": "critical",
+  "risk_score": 92,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-018",
+    "identity"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/",
+    "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/"
+  ],
+  "false_positives": [
+    "An approved bootstrap workflow grants temporary administrative access."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Validate initiating and target object IDs, expiry and change record. Inspect actions performed under the added role."
+}

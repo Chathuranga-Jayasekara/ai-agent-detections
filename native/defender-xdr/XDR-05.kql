@@ -1,0 +1,7 @@
+DeviceNetworkEvents
+| where ActionType == "ConnectionSuccess"
+| where InitiatingProcessFileName in~ ("wscript.exe","cscript.exe","mshta.exe","rundll32.exe","regsvr32.exe")
+| extend hostName = tolower(tostring(split(replace_regex(RemoteUrl, @"(?i)^https?://", ""), "/")[0]))
+| extend hostName = tostring(split(hostName, ":")[0])
+| where hostName in ("api.openai.com","generativelanguage.googleapis.com","api.anthropic.com","router.huggingface.co")
+| project Timestamp, DeviceId, ReportId, DeviceName, InitiatingProcessFileName, InitiatingProcessSHA1, hostName, RemoteIP, RemotePort

@@ -1,0 +1,3 @@
+sequence by host.id with maxspan=5m
+  [process where event.type == "start" and process.parent.name : ("Cursor.exe","Code.exe","claude.exe","codex.exe") and process.name : ("node.exe","python.exe","powershell.exe","pwsh.exe") and process.entity_id != null] by process.entity_id
+  [network where destination.ip in ("169.254.169.254","100.100.100.200") and process.entity_id != null] by process.entity_id

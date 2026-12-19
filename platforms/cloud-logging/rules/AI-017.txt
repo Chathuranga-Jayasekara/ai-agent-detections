@@ -1,0 +1,6 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="send_mail"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_origin="tool"
+AND jsonPayload.ai_boundary="external"
+AND jsonPayload.ai_binding="mismatch"

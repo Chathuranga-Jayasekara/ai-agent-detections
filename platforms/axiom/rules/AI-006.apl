@@ -1,0 +1,2 @@
+['ai-events']
+| where ai_schema == 'ai1' and ai_action == 'send_output' and ai_result == 'success' and ai_class == 'credential' and ai_boundary == 'external'

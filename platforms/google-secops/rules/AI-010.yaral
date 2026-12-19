@@ -1,0 +1,15 @@
+rule ai_audit_010 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "High-impact tool ran without required approval"
+    severity = "HIGH"
+    detection_id = "AI-010"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "invoke_tool"
+    $e.additional.fields["ai_result"] = "success"
+    $e.additional.fields["ai_impact"] = "high"
+    $e.additional.fields["ai_approval"] = "missing"
+  condition:
+    $e
+}

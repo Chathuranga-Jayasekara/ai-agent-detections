@@ -1,0 +1,1 @@
+$ai_schema == "ai1" && $ai_action == "index_document" && $ai_result == "success" && $ai_trust == "unapproved" && $ai_environment == "production"

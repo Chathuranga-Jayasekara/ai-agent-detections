@@ -1,0 +1,7 @@
+CloudAppEvents
+| where Timestamp > ago(1d) and ActionType == "ExecuteToolBySDK"
+| extend audit = parse_json(tostring(RawEventData))
+| extend agent=tostring(audit.AgentId), conversation=tostring(audit.ConversationId), trace=tostring(audit.TraceId), tool=tostring(audit.ToolName), eid=tostring(audit.Id)
+| where isnotempty(agent) and isnotempty(conversation) and isnotempty(trace) and isnotempty(tool) and isnotempty(eid)
+| summarize calls=dcount(eid), distinct_tools=dcount(tool), first_seen=min(Timestamp), last_seen=max(Timestamp), tools=make_set(tool,20) by agent,conversation,trace,bin(Timestamp,5m)
+| where calls >= 30 or distinct_tools >= 10

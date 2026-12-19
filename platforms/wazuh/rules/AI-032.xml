@@ -1,0 +1,11 @@
+<group name="ai_agent,">
+  <rule id="115032" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^file_seen$</field>
+    <field name="ai_result" type="pcre2">^observed$</field>
+    <field name="ai_signal" type="pcre2">^listed_sha256$</field>
+    <description>AI-032 File digest matched a reported artifact</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+</group>

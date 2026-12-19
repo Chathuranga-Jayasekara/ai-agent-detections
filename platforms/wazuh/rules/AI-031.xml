@@ -1,0 +1,11 @@
+<group name="ai_agent,">
+  <rule id="115031" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^install_package$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_signal" type="pcre2">^listed_package$</field>
+    <description>AI-031 Installation matched an advisory-listed package release</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+</group>

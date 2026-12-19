@@ -1,0 +1,30 @@
+title: Coding assistant launched a remote tunnel outside policy
+id: d2fb5af6-fe9a-5e03-b225-17ffbac1a010
+status: experimental
+description: Endpoint ancestry and network telemetry link an unapproved tunnel to an assistant.
+references:
+- https://cursor.com/blog/claude-code-extension-security-notice
+- https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: open_tunnel
+    ai_result: success
+    ai_origin: assistant
+    ai_trust: unapproved
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- A developer started a legitimate remote IDE session.
+level: high

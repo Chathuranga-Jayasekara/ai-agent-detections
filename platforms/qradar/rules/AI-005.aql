@@ -1,0 +1,1 @@
+SELECT starttime, "ai_org", "ai_event_id", "ai_actor", "ai_run" FROM events WHERE "ai_schema" = 'ai1' AND "ai_action" = 'send_output' AND "ai_result" = 'success' AND "ai_signal" = 'prompt_canary' AND "ai_boundary" = 'external' LAST 10 MINUTES

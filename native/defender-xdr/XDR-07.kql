@@ -1,0 +1,5 @@
+DeviceFileEvents
+| where ActionType in ("FileCreated","FileModified","FileRenamed")
+| where FileName =~ "extension.js" and FolderPath contains ".cursor"
+| where FolderPath contains "anthropic.claude-code-2.1.312" or FolderPath contains "anthropic.claude-code-2.1.313"
+| project Timestamp, DeviceId, ReportId, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName

@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="grant_role"
+| ai_result="success"
+| ai_origin="agent"
+| ai_scope="self"
+| ai_impact="high"

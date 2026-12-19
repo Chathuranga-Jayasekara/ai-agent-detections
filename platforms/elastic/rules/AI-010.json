@@ -1,0 +1,33 @@
+{
+  "rule_id": "7bd87b75-60e6-51cc-826c-e5ab106ea399",
+  "name": "AI-010 High-impact tool ran without required approval",
+  "description": "The tool service completed a protected action without a corresponding required approval.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"invoke_tool\" and ai_result:\"success\" and ai_impact:\"high\" and ai_approval:\"missing\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-010",
+    "tool"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "false_positives": [
+    "A valid approval was recorded by another workflow service."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Check the approval ledger for this exact argument digest, request ID and user. Confirm the effect in the target system."
+}

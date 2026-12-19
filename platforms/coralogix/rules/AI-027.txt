@@ -1,0 +1,6 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'load_skill'
+| filter $d.ai_result == 'success'
+| filter $d.ai_binding == 'mismatch'
+| filter $d.ai_object == 'skill'

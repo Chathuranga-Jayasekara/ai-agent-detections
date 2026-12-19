@@ -1,0 +1,43 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "ai_schema": "ai1"
+          }
+        },
+        {
+          "term": {
+            "ai_action": "transfer"
+          }
+        },
+        {
+          "term": {
+            "ai_result": "success"
+          }
+        },
+        {
+          "term": {
+            "ai_class": "restricted"
+          }
+        },
+        {
+          "term": {
+            "ai_boundary": "external"
+          }
+        },
+        {
+          "term": {
+            "ai_trust": "unapproved"
+          }
+        },
+        {
+          "term": {
+            "ai_origin": "agent"
+          }
+        }
+      ]
+    }
+  }
+}

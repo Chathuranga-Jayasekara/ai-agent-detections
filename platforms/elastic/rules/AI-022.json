@@ -1,0 +1,33 @@
+{
+  "rule_id": "f86a09d1-e7c0-51de-9aef-c540bfa1c96b",
+  "name": "AI-022 Untrusted text stored as persistent instructions",
+  "description": "The persistent store accepted an external instruction from an unapproved origin.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"memory_write\" and ai_result:\"success\" and ai_origin:\"external\" and ai_role:\"instruction\" and ai_trust:\"unapproved\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-022",
+    "memory"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/",
+    "https://genai.owasp.org/llm-top-10/"
+  ],
+  "false_positives": [
+    "A controlled import restored old user preferences."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Identify memory record lineage and all later consumers. Restore the last reviewed instruction version."
+}

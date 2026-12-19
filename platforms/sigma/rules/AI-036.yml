@@ -1,0 +1,28 @@
+title: Agent executed a tool after suspension
+id: 5bbbb3f7-bf1f-5cf9-bf6a-d971c03f2a1e
+status: experimental
+description: A tool accepted an agent whose administrative suspension was already effective.
+references:
+- https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: invoke_tool
+    ai_result: success
+    ai_lifecycle: suspended
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- A request began before suspension or revocation events were delayed.
+level: critical

@@ -1,0 +1,33 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "ai_schema": "ai1"
+          }
+        },
+        {
+          "term": {
+            "ai_action": "add_credential"
+          }
+        },
+        {
+          "term": {
+            "ai_result": "success"
+          }
+        },
+        {
+          "term": {
+            "ai_object": "agent_identity"
+          }
+        },
+        {
+          "term": {
+            "ai_approval": "missing"
+          }
+        }
+      ]
+    }
+  }
+}

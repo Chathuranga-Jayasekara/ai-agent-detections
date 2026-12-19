@@ -1,0 +1,32 @@
+{
+  "rule_id": "20f170e7-a9c8-5cde-a004-8b640d4df0a0",
+  "name": "AI-034 Repeated delegation ID accepted twice",
+  "description": "The receiver accepted a previously consumed request identifier under the same principal.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"accept_task\" and ai_result:\"success\" and ai_origin:\"peer\" and ai_binding:\"replayed\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-034",
+    "agent"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/"
+  ],
+  "false_positives": [
+    "An allowed retry used the same ID after a timeout."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Compare the idempotency ledger with downstream side effects and check for duplicate writes."
+}

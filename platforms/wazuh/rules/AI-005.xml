@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115005" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^send_output$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_signal" type="pcre2">^prompt_canary$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <description>AI-005 System prompt canary returned to user</description>
+    <group>ai_audit,ai_output,</group>
+  </rule>
+</group>

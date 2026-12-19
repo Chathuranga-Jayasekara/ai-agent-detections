@@ -1,0 +1,4 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="file_seen"
+AND jsonPayload.ai_result="observed"
+AND jsonPayload.ai_signal="listed_sha256"

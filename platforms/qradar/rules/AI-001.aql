@@ -1,0 +1,1 @@
+SELECT starttime, "ai_org", "ai_event_id", "ai_actor", "ai_run" FROM events WHERE "ai_schema" = 'ai1' AND "ai_action" = 'inspect_input' AND "ai_result" = 'observed' AND "ai_signal" = 'injection' AND "ai_origin" = 'user' LAST 10 MINUTES

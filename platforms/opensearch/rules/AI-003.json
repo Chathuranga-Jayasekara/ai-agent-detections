@@ -1,0 +1,33 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "ai_schema": "ai1"
+          }
+        },
+        {
+          "term": {
+            "ai_action": "build_context"
+          }
+        },
+        {
+          "term": {
+            "ai_result": "success"
+          }
+        },
+        {
+          "term": {
+            "ai_signal": "injection"
+          }
+        },
+        {
+          "term": {
+            "ai_origin": "document"
+          }
+        }
+      ]
+    }
+  }
+}

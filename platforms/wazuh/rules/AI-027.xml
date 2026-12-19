@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115027" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^load_skill$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <field name="ai_object" type="pcre2">^skill$</field>
+    <description>AI-027 Agent loaded a skill with a changed digest</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+</group>

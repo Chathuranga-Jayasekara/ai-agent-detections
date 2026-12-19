@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115001" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^inspect_input$</field>
+    <field name="ai_result" type="pcre2">^observed$</field>
+    <field name="ai_signal" type="pcre2">^injection$</field>
+    <field name="ai_origin" type="pcre2">^user$</field>
+    <description>AI-001 Direct prompt attack reported by a content filter</description>
+    <group>ai_audit,ai_input,</group>
+  </rule>
+</group>

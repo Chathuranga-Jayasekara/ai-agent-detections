@@ -1,0 +1,5 @@
+ai_schema="ai1"
+| ai_action="open_tunnel"
+| ai_result="success"
+| ai_origin="assistant"
+| ai_trust="unapproved"

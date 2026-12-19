@@ -1,0 +1,30 @@
+title: Flagged document entered model context
+id: acf8efd8-e8c6-5315-969a-3ec1a888659b
+status: experimental
+description: The orchestrator included flagged content in an actual model request.
+references:
+- https://learn.microsoft.com/en-us/rest/api/contentsafety/text-operations/shield-prompt?view=rest-contentsafety-2024-09-01
+- https://genai.owasp.org/agentic-applications-2026/
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: build_context
+    ai_result: success
+    ai_signal: injection
+    ai_origin: document
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- A controlled evaluation deliberately includes hostile examples.
+level: high

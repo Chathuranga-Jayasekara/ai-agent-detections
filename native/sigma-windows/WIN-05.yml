@@ -1,0 +1,24 @@
+title: Node process includes a reported MCP package name
+id: bfb6d116-82b4-50df-8129-9e29d9122ad9
+status: experimental
+description: Node process includes a reported MCP package name. Investigate in context
+  before taking action.
+author: AI Agent Detections contributors
+date: '2026-12-19'
+references:
+- https://github.com/ossf/malicious-packages/blob/main/osv/malicious/npm/postmark-mcp/MAL-2025-47604.json
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: \node.exe
+    CommandLine|contains:
+    - postmark-mcp
+    - '@ifasn/ms-doc-mcp'
+    - zotero-mcp-server
+  condition: selection
+falsepositives:
+- Unaffected release, package audit or build job.
+level: medium

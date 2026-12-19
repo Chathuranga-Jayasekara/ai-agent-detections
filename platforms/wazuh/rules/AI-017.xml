@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115017" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^send_mail$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^tool$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <description>AI-017 Mail tool added an unapproved external recipient</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+</group>

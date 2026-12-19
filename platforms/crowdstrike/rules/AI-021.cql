@@ -1,0 +1,5 @@
+ai_schema="ai1"
+| ai_action="add_credential"
+| ai_result="success"
+| ai_object="agent_identity"
+| ai_approval="missing"

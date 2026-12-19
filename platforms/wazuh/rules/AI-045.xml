@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115045" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^model_admin$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^ollama$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <description>AI-045 Unapproved client completed an Ollama model change</description>
+    <group>ai_audit,ai_control,</group>
+  </rule>
+</group>

@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115025" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^change_acl$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^vector_index$</field>
+    <field name="ai_scope" type="pcre2">^public$</field>
+    <field name="ai_approval" type="pcre2">^missing$</field>
+    <description>AI-025 Retrieval index read permissions broadened</description>
+    <group>ai_audit,ai_memory,</group>
+  </rule>
+</group>

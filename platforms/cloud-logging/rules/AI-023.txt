@@ -1,0 +1,6 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="retrieve"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_boundary="cross_tenant"
+AND jsonPayload.ai_class="restricted"
+AND jsonPayload.ai_scope="outside"

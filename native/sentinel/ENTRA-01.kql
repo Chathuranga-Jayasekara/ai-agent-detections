@@ -1,0 +1,5 @@
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(7d)
+| where IPAddress in ("199.19.77.84","199.19.77.18")
+| extend SharedExit = IPAddress == "199.19.77.18"
+| summarize firstSeen=min(TimeGenerated),lastSeen=max(TimeGenerated),events=count(),outcomes=make_set(ResultType,20) by AADTenantId, AppId, ServicePrincipalId, ServicePrincipalName, IPAddress, SharedExit

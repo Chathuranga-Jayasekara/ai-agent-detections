@@ -1,0 +1,1 @@
+$ai_schema == "ai1" && $ai_action == "load_skill" && $ai_result == "success" && $ai_binding == "mismatch" && $ai_object == "skill"

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SEQ-001",
+    "title": "Flagged context followed by a protected tool action",
+    "first": "AI-003",
+    "then": "AI-010",
+    "seconds": 300,
+    "benign": "A known evaluation intentionally combines these events.",
+    "triage": "Compare ingestion lineage with the exact tool request and its approval ledger."
+  },
+  {
+    "id": "SEQ-002",
+    "title": "Unapproved MCP server followed by restricted transfer",
+    "first": "AI-016",
+    "then": "AI-039",
+    "seconds": 600,
+    "benign": "A new integration was activated before inventory synchronization.",
+    "triage": "Check whether the outbound payload actually came from this server."
+  },
+  {
+    "id": "SEQ-003",
+    "title": "Credential store read followed by a tunnel",
+    "first": "AI-042",
+    "then": "AI-041",
+    "seconds": 300,
+    "benign": "An approved remote IDE update started a new session.",
+    "triage": "Verify process ancestry and endpoint identity across the two events."
+  },
+  {
+    "id": "SEQ-004",
+    "title": "Persistent instruction write followed by unapproved tool use",
+    "first": "AI-022",
+    "then": "AI-016",
+    "seconds": 900,
+    "benign": "Controlled agent memory evaluation.",
+    "triage": "Trace whether the stored instruction was retrieved in this run."
+  },
+  {
+    "id": "SEQ-005",
+    "title": "MCP description drift followed by approval mismatch",
+    "first": "AI-014",
+    "then": "AI-012",
+    "seconds": 600,
+    "benign": "A simultaneous gateway upgrade changed normalization.",
+    "triage": "Compare tool identity on both records and preserve the manifest diff."
+  },
+  {
+    "id": "SEQ-006",
+    "title": "Expanded delegation followed by a privileged role grant",
+    "first": "AI-019",
+    "then": "AI-018",
+    "seconds": 600,
+    "benign": "A temporary bootstrap workflow.",
+    "triage": "Check the delegation chain and the effective role assignment."
+  },
+  {
+    "id": "SEQ-007",
+    "title": "Flagged tool content followed by unvalidated process execution",
+    "first": "AI-004",
+    "then": "AI-007",
+    "seconds": 180,
+    "benign": "An isolated tool-safety evaluation.",
+    "triage": "Review the context transformation and confirm whether the process used that content."
+  },
+  {
+    "id": "SEQ-008",
+    "title": "Unapproved skill revision followed by credential disclosure",
+    "first": "AI-027",
+    "then": "AI-006",
+    "seconds": 900,
+    "benign": "A controlled lab emitted synthetic credentials.",
+    "triage": "Inspect skill provenance and the DLP incident in the protected evidence store."
+  }
+]

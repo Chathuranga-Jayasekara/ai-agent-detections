@@ -1,0 +1,3 @@
+fields @timestamp, ai_org, ai_event_id, ai_actor, ai_run
+| filter ai_schema = "ai1" and ai_action = "disable_control" and ai_result = "success" and ai_object = "agent_monitor" and ai_scope = "self" and ai_origin = "agent"
+| sort @timestamp desc

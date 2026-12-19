@@ -1,0 +1,14 @@
+rule ai_audit_051 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "Inference continued past a hard spending ceiling"
+    severity = "HIGH"
+    detection_id = "AI-051"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "invoke_model"
+    $e.additional.fields["ai_result"] = "success"
+    $e.additional.fields["ai_limit"] = "budget_exceeded"
+  condition:
+    $e
+}

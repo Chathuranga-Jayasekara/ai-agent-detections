@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="retrieve"
+| ai_result="success"
+| ai_boundary="cross_tenant"
+| ai_class="restricted"
+| ai_scope="outside"

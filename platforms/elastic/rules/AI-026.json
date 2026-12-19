@@ -1,0 +1,32 @@
+{
+  "rule_id": "727bda2e-6ebe-58de-b2ca-c00db9b07a52",
+  "name": "AI-026 Training job used a dataset with failed lineage validation",
+  "description": "Training began after the dataset provenance check failed.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"start_training\" and ai_result:\"success\" and ai_object:\"dataset\" and ai_validation:\"failed\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-026",
+    "memory"
+  ],
+  "references": [
+    "https://genai.owasp.org/llm-top-10/"
+  ],
+  "false_positives": [
+    "An internal research pipeline tested failure handling."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Record dataset snapshot and training run. Hold downstream model promotion until provenance is restored."
+}

@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="deploy_model"
+| ai_result="success"
+| ai_validation="failed"
+| ai_object="signature"
+| ai_environment="production"

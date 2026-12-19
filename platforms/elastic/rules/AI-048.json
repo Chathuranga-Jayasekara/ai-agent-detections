@@ -1,0 +1,32 @@
+{
+  "rule_id": "4fcb1772-13ed-5d3f-b10c-aea748336b07",
+  "name": "AI-048 GuardDuty reported a direct prompt attack",
+  "description": "A GuardDuty finding reports direct prompt injection. The finding alone does not establish policy bypass.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"provider_finding\" and ai_result:\"observed\" and ai_signal:\"direct_injection\" and ai_object:\"guardduty\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-048",
+    "control"
+  ],
+  "references": [
+    "https://docs.aws.amazon.com/guardduty/latest/ug/findings-ai-protection.html"
+  ],
+  "false_positives": [
+    "An evaluation service tested prompt filtering."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Inspect the reported guardrail action and correlate with successful downstream operations."
+}

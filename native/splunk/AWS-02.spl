@@ -1,0 +1,4 @@
+sourcetype=aws:cloudtrail eventSource="bedrock.amazonaws.com" eventName IN ("Converse","ConverseStream","InvokeModel","InvokeModelWithResponseStream") eventType="AwsApiCall" NOT errorCode=*
+| bin _time span=5m
+| stats dc(eventID) as calls dc(sourceIPAddress) as origins by _time recipientAccountId awsRegion userIdentity.arn
+| where calls>=250 AND origins>=3

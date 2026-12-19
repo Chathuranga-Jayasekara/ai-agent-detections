@@ -1,0 +1,32 @@
+{
+  "rule_id": "30a665fe-62e0-5522-b118-50c67ffaf1fb",
+  "name": "AI-047 GuardDuty reported unusual model invocation",
+  "description": "GuardDuty classified inference activity as anomalous relative to its baseline.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"provider_finding\" and ai_result:\"observed\" and ai_signal:\"invocation_anomaly\" and ai_object:\"guardduty\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-047",
+    "control"
+  ],
+  "references": [
+    "https://docs.aws.amazon.com/guardduty/latest/ug/findings-ai-protection.html"
+  ],
+  "false_positives": [
+    "A first deployment in a new region or a model migration."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Check principal, model, region and deployment ticket. Compare adjacent API activity."
+}

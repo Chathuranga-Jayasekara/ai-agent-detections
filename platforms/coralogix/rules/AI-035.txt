@@ -1,0 +1,6 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'delegate'
+| filter $d.ai_result == 'success'
+| filter $d.ai_origin == 'agent'
+| filter $d.ai_limit == 'depth_exceeded'

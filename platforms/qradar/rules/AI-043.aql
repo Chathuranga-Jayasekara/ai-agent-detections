@@ -1,0 +1,1 @@
+SELECT starttime, "ai_org", "ai_event_id", "ai_actor", "ai_run" FROM events WHERE "ai_schema" = 'ai1' AND "ai_action" = 'delete_logging' AND "ai_result" = 'success' AND "ai_object" = 'bedrock' LAST 10 MINUTES

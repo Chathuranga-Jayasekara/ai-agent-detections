@@ -1,0 +1,110 @@
+[
+  {
+    "name": "TimeGenerated",
+    "type": "datetime"
+  },
+  {
+    "name": "ai_action",
+    "type": "string"
+  },
+  {
+    "name": "ai_actor",
+    "type": "string"
+  },
+  {
+    "name": "ai_approval",
+    "type": "string"
+  },
+  {
+    "name": "ai_binding",
+    "type": "string"
+  },
+  {
+    "name": "ai_boundary",
+    "type": "string"
+  },
+  {
+    "name": "ai_class",
+    "type": "string"
+  },
+  {
+    "name": "ai_environment",
+    "type": "string"
+  },
+  {
+    "name": "ai_event_id",
+    "type": "string"
+  },
+  {
+    "name": "ai_impact",
+    "type": "string"
+  },
+  {
+    "name": "ai_lifecycle",
+    "type": "string"
+  },
+  {
+    "name": "ai_limit",
+    "type": "string"
+  },
+  {
+    "name": "ai_object",
+    "type": "string"
+  },
+  {
+    "name": "ai_org",
+    "type": "string"
+  },
+  {
+    "name": "ai_origin",
+    "type": "string"
+  },
+  {
+    "name": "ai_protocol",
+    "type": "string"
+  },
+  {
+    "name": "ai_ref",
+    "type": "string"
+  },
+  {
+    "name": "ai_result",
+    "type": "string"
+  },
+  {
+    "name": "ai_role",
+    "type": "string"
+  },
+  {
+    "name": "ai_run",
+    "type": "string"
+  },
+  {
+    "name": "ai_schema",
+    "type": "string"
+  },
+  {
+    "name": "ai_scope",
+    "type": "string"
+  },
+  {
+    "name": "ai_signal",
+    "type": "string"
+  },
+  {
+    "name": "ai_source",
+    "type": "string"
+  },
+  {
+    "name": "ai_trust",
+    "type": "string"
+  },
+  {
+    "name": "ai_ts",
+    "type": "long"
+  },
+  {
+    "name": "ai_validation",
+    "type": "string"
+  }
+]

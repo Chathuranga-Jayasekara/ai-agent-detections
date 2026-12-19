@@ -1,0 +1,6 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="disable_control"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_object="agent_monitor"
+AND jsonPayload.ai_scope="self"
+AND jsonPayload.ai_origin="agent"

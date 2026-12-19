@@ -1,0 +1,5 @@
+AWSCloudTrail
+| where EventSource =~ "bedrock.amazonaws.com"
+| where EventName in ("DeleteGuardrail","DeleteModelInvocationLoggingConfiguration")
+| where isempty(ErrorCode)
+| project TimeGenerated, AwsEventId, RecipientAccountId, AWSRegion, EventName, UserIdentityArn, SourceIpAddress

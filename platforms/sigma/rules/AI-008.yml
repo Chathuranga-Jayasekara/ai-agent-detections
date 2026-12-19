@@ -1,0 +1,29 @@
+title: Generated database write skipped validation
+id: 0372fe62-5cbc-5e95-90f6-aba8bfa2c7ad
+status: experimental
+description: A database audit event confirms a write sourced from unvalidated generated text.
+references:
+- https://genai.owasp.org/llm-top-10/
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: database_write
+    ai_result: success
+    ai_origin: model
+    ai_validation: skipped
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- A migration bot in an isolated development database.
+level: high

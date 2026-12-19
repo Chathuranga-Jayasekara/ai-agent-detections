@@ -1,0 +1,5 @@
+DeviceNetworkEvents
+| where ActionType == "ConnectionSuccess"
+| where RemotePort == 11434
+| where InitiatingProcessFileName in~ ("wscript.exe","cscript.exe","mshta.exe","winword.exe","excel.exe","rundll32.exe")
+| project Timestamp, DeviceId, ReportId, DeviceName, InitiatingProcessFileName, InitiatingProcessSHA1, RemoteIP, RemotePort

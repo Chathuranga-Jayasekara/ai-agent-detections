@@ -1,0 +1,6 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="register_tool"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_protocol="mcp"
+AND jsonPayload.ai_binding="mismatch"
+AND jsonPayload.ai_object="description"

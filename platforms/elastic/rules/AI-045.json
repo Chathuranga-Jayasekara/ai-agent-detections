@@ -1,0 +1,35 @@
+{
+  "rule_id": "85ac07d2-451a-580a-b15d-4eba930e7ed1",
+  "name": "AI-045 Unapproved client completed an Ollama model change",
+  "description": "A trusted reverse proxy confirmed successful model administration by a non-allowlisted client.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"model_admin\" and ai_result:\"success\" and ai_object:\"ollama\" and ai_trust:\"unapproved\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-045",
+    "control"
+  ],
+  "references": [
+    "https://docs.ollama.com/api/delete",
+    "https://docs.ollama.com/api/create",
+    "https://docs.ollama.com/api/pull",
+    "https://docs.ollama.com/api/push"
+  ],
+  "false_positives": [
+    "An operations workstation changed address or identity."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Review client identity and API route, reconcile model inventory and verify proxy-only access."
+}

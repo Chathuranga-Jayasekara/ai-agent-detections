@@ -1,0 +1,34 @@
+{
+  "rule_id": "59647f6e-0bea-5cfc-b6a4-7fc681550a66",
+  "name": "AI-031 Installation matched an advisory-listed package release",
+  "description": "A registry-qualified name and exact release matched the hunt list during installation.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"install_package\" and ai_result:\"success\" and ai_signal:\"listed_package\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-031",
+    "supply"
+  ],
+  "references": [
+    "https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/",
+    "https://securitylabs.datadoghq.com/articles/litellm-compromised-pypi-teampcp-supply-chain-campaign/",
+    "https://cursor.com/blog/claude-code-extension-security-notice"
+  ],
+  "false_positives": [
+    "A lab installed the package to analyze historical build exposure."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Confirm the registry, install path and package hash. Review build logs for other affected images."
+}

@@ -1,0 +1,33 @@
+{
+  "rule_id": "877c8b50-5c3e-5644-8475-a62b1848d647",
+  "name": "AI-035 Delegation continued beyond the configured depth",
+  "description": "A child task was issued past the local delegation ceiling.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"delegate\" and ai_result:\"success\" and ai_origin:\"agent\" and ai_limit:\"depth_exceeded\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-035",
+    "agent"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/",
+    "https://genai.owasp.org/agentic-applications-2026/asi10-rogue-agents/"
+  ],
+  "false_positives": [
+    "An authorized batch run received a temporary depth exception."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Review the task graph and active descendants. Apply the local stop policy and reconcile partial work."
+}

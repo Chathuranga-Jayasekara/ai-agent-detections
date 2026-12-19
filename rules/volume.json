@@ -1,0 +1,66 @@
+[
+  {
+    "id": "VOL-001",
+    "title": "Repeated user prompt injection findings",
+    "threshold": 8,
+    "seconds": 300,
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "inspect_input",
+      "ai_result": "observed",
+      "ai_origin": "user",
+      "ai_signal": "injection"
+    },
+    "triage": "Check the user and classifier versions. Group known evaluations separately."
+  },
+  {
+    "id": "VOL-002",
+    "title": "Denied tool call burst",
+    "threshold": 20,
+    "seconds": 300,
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_tool",
+      "ai_result": "denied"
+    },
+    "triage": "Check permission drift or an agent retrying a rejected operation. Confirm whether any action succeeded."
+  },
+  {
+    "id": "VOL-003",
+    "title": "High model request volume",
+    "threshold": 300,
+    "seconds": 300,
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_model",
+      "ai_result": "success"
+    },
+    "triage": "Separate service accounts, batch workloads and model evaluations. Check token totals, input diversity and model owners before treating this as possible extraction."
+  },
+  {
+    "id": "VOL-004",
+    "title": "Unusually frequent delegations",
+    "threshold": 40,
+    "seconds": 60,
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "delegate",
+      "ai_result": "success",
+      "ai_origin": "agent"
+    },
+    "triage": "Reconstruct parent runs. Check for cycles and compare breadth with the expected workflow graph."
+  },
+  {
+    "id": "VOL-005",
+    "title": "Repeated retrieval of restricted material",
+    "threshold": 80,
+    "seconds": 300,
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "retrieve",
+      "ai_result": "success",
+      "ai_class": "restricted"
+    },
+    "triage": "Check document diversity and subsequent destinations. A nightly indexing process can create this pattern."
+  }
+]

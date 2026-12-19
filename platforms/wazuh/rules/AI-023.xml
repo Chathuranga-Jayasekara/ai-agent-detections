@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115023" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^retrieve$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_boundary" type="pcre2">^cross_tenant$</field>
+    <field name="ai_class" type="pcre2">^restricted$</field>
+    <field name="ai_scope" type="pcre2">^outside$</field>
+    <description>AI-023 Retrieval returned another tenant’s restricted data</description>
+    <group>ai_audit,ai_memory,</group>
+  </rule>
+</group>

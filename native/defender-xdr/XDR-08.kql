@@ -1,0 +1,4 @@
+DeviceProcessEvents
+| where FileName in~ ("node","node.exe","python","python.exe","python3","python3.exe","npx","npx.cmd")
+| where ProcessCommandLine contains "postmark-mcp" or ProcessCommandLine contains "@ifasn/ms-doc-mcp" or ProcessCommandLine contains "zotero-mcp-server"
+| project Timestamp, DeviceId, ReportId, DeviceName, FileName, ProcessId, AccountName, InitiatingProcessFileName, SHA1

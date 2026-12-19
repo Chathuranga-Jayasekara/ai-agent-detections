@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="export_model"
+| ai_result="success"
+| ai_scope="outside"
+| ai_boundary="cross_tenant"
+| ai_object="weights"

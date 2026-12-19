@@ -1,0 +1,28 @@
+title: Development client starts SSH with a forwarding option
+id: dc2fd665-18f8-553f-b04e-726ad201c136
+status: experimental
+description: Development client starts SSH with a forwarding option. Investigate in
+  context before taking action.
+author: AI Agent Detections contributors
+date: '2026-12-19'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith:
+    - \Cursor.exe
+    - \Code.exe
+    - \claude.exe
+    - \codex.exe
+    Image|endswith: \ssh.exe
+    CommandLine|contains:
+    - ' -R'
+    - RemoteForward
+  condition: selection
+falsepositives:
+- Remote IDE sessions and authorized SSH forwarding.
+level: medium

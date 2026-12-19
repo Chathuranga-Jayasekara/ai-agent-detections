@@ -1,0 +1,33 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "ai_schema": "ai1"
+          }
+        },
+        {
+          "term": {
+            "ai_action": "publish_decision"
+          }
+        },
+        {
+          "term": {
+            "ai_result": "success"
+          }
+        },
+        {
+          "term": {
+            "ai_validation": "failed"
+          }
+        },
+        {
+          "term": {
+            "ai_boundary": "external"
+          }
+        }
+      ]
+    }
+  }
+}

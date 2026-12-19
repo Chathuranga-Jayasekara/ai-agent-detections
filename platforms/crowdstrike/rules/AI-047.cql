@@ -1,0 +1,5 @@
+ai_schema="ai1"
+| ai_action="provider_finding"
+| ai_result="observed"
+| ai_signal="invocation_anomaly"
+| ai_object="guardduty"

@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="read_file"
+| ai_result="success"
+| ai_object="assistant_store"
+| ai_trust="unapproved"
+| ai_class="credential"

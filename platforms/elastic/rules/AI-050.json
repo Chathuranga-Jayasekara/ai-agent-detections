@@ -1,0 +1,33 @@
+{
+  "rule_id": "6819baac-66b0-51b6-b691-4fa2520ff682",
+  "name": "AI-050 Model weight export outside the approved tenant",
+  "description": "An export of model weights crossed a tenant boundary outside the approved scope.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"export_model\" and ai_result:\"success\" and ai_scope:\"outside\" and ai_boundary:\"cross_tenant\" and ai_object:\"weights\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-050",
+    "model"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/",
+    "https://genai.owasp.org/llm-top-10/"
+  ],
+  "false_positives": [
+    "A model publisher moved an approved release to a partner tenant."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Verify object version, recipient and destination access. Check subsequent distribution records."
+}

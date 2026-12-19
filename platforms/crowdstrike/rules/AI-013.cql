@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="network_connect"
+| ai_result="success"
+| ai_origin="tool"
+| ai_boundary="metadata"
+| ai_trust="unapproved"

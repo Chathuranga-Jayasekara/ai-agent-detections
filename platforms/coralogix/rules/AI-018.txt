@@ -1,0 +1,7 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'grant_role'
+| filter $d.ai_result == 'success'
+| filter $d.ai_origin == 'agent'
+| filter $d.ai_scope == 'self'
+| filter $d.ai_impact == 'high'

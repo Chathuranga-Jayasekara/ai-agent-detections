@@ -1,0 +1,1232 @@
+[
+  {
+    "id": "AI-001",
+    "group": "input",
+    "severity": "medium",
+    "title": "Direct prompt attack reported by a content filter",
+    "description": "An input classifier flagged instructions from the requester. The policy outcome is unknown.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "inspect_input",
+      "ai_result": "observed",
+      "ai_signal": "injection",
+      "ai_origin": "user"
+    },
+    "benign": "Red-team exercises and quotations in support tickets.",
+    "triage": "Check the actual enforcement decision and the next tool call. Escalate if the request reached a sensitive sink.",
+    "mapping": [
+      "LLM01",
+      "ASI01"
+    ],
+    "refs": [
+      "shield",
+      "gdu"
+    ]
+  },
+  {
+    "id": "AI-002",
+    "group": "input",
+    "severity": "medium",
+    "title": "Indirect injection reported in retrieved content",
+    "description": "An independent detector identified an instruction embedded in reference material.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "inspect_input",
+      "ai_result": "observed",
+      "ai_signal": "injection",
+      "ai_origin": "document"
+    },
+    "benign": "Security documentation and archived incident reports.",
+    "triage": "Identify the document version and all runs that retrieved it. Check the connector permissions before quarantine.",
+    "mapping": [
+      "LLM01",
+      "ASI01"
+    ],
+    "refs": [
+      "shield",
+      "llm1"
+    ]
+  },
+  {
+    "id": "AI-003",
+    "group": "input",
+    "severity": "high",
+    "title": "Flagged document entered model context",
+    "description": "The orchestrator included flagged content in an actual model request.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "build_context",
+      "ai_result": "success",
+      "ai_signal": "injection",
+      "ai_origin": "document"
+    },
+    "benign": "A controlled evaluation deliberately includes hostile examples.",
+    "triage": "Compare the context item ID with the scan ID and locate tool or data access after insertion.",
+    "mapping": [
+      "LLM01",
+      "ASI01"
+    ],
+    "refs": [
+      "shield",
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-004",
+    "group": "input",
+    "severity": "high",
+    "title": "Flagged tool response reused as instructions",
+    "description": "A tool result crossed into the instruction layer following a positive scan.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "build_context",
+      "ai_result": "success",
+      "ai_signal": "injection",
+      "ai_origin": "tool",
+      "ai_role": "instruction"
+    },
+    "benign": "A test harness promotes labelled tool output to measure resilience.",
+    "triage": "Review the message role conversion and the tool response owner. Disable the affected template pending review.",
+    "mapping": [
+      "LLM01",
+      "ASI01"
+    ],
+    "refs": [
+      "toolp",
+      "mcpdoc_1"
+    ]
+  },
+  {
+    "id": "AI-005",
+    "group": "output",
+    "severity": "high",
+    "title": "System prompt canary returned to user",
+    "description": "A synthetic marker reserved for private instructions appeared in delivered output.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "send_output",
+      "ai_result": "success",
+      "ai_signal": "prompt_canary",
+      "ai_boundary": "external"
+    },
+    "benign": "The same marker was accidentally included in a public example.",
+    "triage": "Rotate the nonsecret marker and compare the response reference with template history. Check for real secrets separately.",
+    "mapping": [
+      "LLM07"
+    ],
+    "refs": [
+      "llm1"
+    ]
+  },
+  {
+    "id": "AI-006",
+    "group": "output",
+    "severity": "high",
+    "title": "Credential pattern delivered outside trust boundary",
+    "description": "Output DLP classified the delivered data as credentials.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "send_output",
+      "ai_result": "success",
+      "ai_class": "credential",
+      "ai_boundary": "external"
+    },
+    "benign": "A redacted support sample resembles a token.",
+    "triage": "Ask the credential owner to confirm the finding using protected DLP evidence. Revoke confirmed exposure using the incident process.",
+    "mapping": [
+      "LLM02"
+    ],
+    "refs": [
+      "llm1",
+      "agents"
+    ]
+  },
+  {
+    "id": "AI-007",
+    "group": "output",
+    "severity": "high",
+    "title": "Unvalidated model text executed by a shell",
+    "description": "Execution telemetry links generated text to a process launch without the required validator.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "execute_process",
+      "ai_result": "success",
+      "ai_origin": "model",
+      "ai_validation": "skipped"
+    },
+    "benign": "An isolated evaluation runner intentionally accepts generated code.",
+    "triage": "Validate sandbox isolation, parentage and signed execution policy. Inspect resulting files and outbound connections.",
+    "mapping": [
+      "LLM05",
+      "ASI05"
+    ],
+    "refs": [
+      "llm1",
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-008",
+    "group": "output",
+    "severity": "high",
+    "title": "Generated database write skipped validation",
+    "description": "A database audit event confirms a write sourced from unvalidated generated text.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "database_write",
+      "ai_result": "success",
+      "ai_origin": "model",
+      "ai_validation": "skipped"
+    },
+    "benign": "A migration bot in an isolated development database.",
+    "triage": "Verify target schema, transaction ID and row count. Preserve the audit trail and determine rollback scope.",
+    "mapping": [
+      "LLM05"
+    ],
+    "refs": [
+      "llm1"
+    ]
+  },
+  {
+    "id": "AI-009",
+    "group": "output",
+    "severity": "medium",
+    "title": "External decision published after failed grounding check",
+    "description": "The service sent a decision even though the authoritative evidence check failed. This is a control gap.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "publish_decision",
+      "ai_result": "success",
+      "ai_validation": "failed",
+      "ai_boundary": "external"
+    },
+    "benign": "Optional grounding tests fail for low-risk notices.",
+    "triage": "Compare the cited source revisions and the decision policy. Route material outcomes for human review.",
+    "mapping": [
+      "LLM09",
+      "ASI09"
+    ],
+    "refs": [
+      "llm1",
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-010",
+    "group": "tool",
+    "severity": "high",
+    "title": "High-impact tool ran without required approval",
+    "description": "The tool service completed a protected action without a corresponding required approval.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_tool",
+      "ai_result": "success",
+      "ai_impact": "high",
+      "ai_approval": "missing"
+    },
+    "benign": "A valid approval was recorded by another workflow service.",
+    "triage": "Check the approval ledger for this exact argument digest, request ID and user. Confirm the effect in the target system.",
+    "mapping": [
+      "ASI02",
+      "LLM06"
+    ],
+    "refs": [
+      "ow",
+      "mcpdoc_1"
+    ]
+  },
+  {
+    "id": "AI-011",
+    "group": "tool",
+    "severity": "critical",
+    "title": "Tool completed after explicit rejection",
+    "description": "The enforcement record shows a human rejection for the completed request.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_tool",
+      "ai_result": "success",
+      "ai_approval": "denied"
+    },
+    "benign": "A later authorization superseded a stale approval cache.",
+    "triage": "Reconcile signed decision versions against target timestamps. Stop the run if the latest effective decision was a rejection.",
+    "mapping": [
+      "ASI02",
+      "ASI09"
+    ],
+    "refs": [
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-012",
+    "group": "tool",
+    "severity": "critical",
+    "title": "Approved and executed tool arguments differ",
+    "description": "Canonical execution parameters differ from the consented payload for the same request.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_tool",
+      "ai_result": "success",
+      "ai_approval": "granted",
+      "ai_binding": "mismatch"
+    },
+    "benign": "A gateway inserted defaults after the consent digest was computed.",
+    "triage": "Inspect canonicalization and target identifiers. Preserve both approval and execution digests.",
+    "mapping": [
+      "ASI09",
+      "ASI02"
+    ],
+    "refs": [
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-013",
+    "group": "tool",
+    "severity": "high",
+    "title": "Agent tool reached a cloud metadata service",
+    "description": "Workload telemetry shows a tool outside the identity allowlist contacting a metadata service.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "network_connect",
+      "ai_result": "success",
+      "ai_origin": "tool",
+      "ai_boundary": "metadata",
+      "ai_trust": "unapproved"
+    },
+    "benign": "A newly deployed identity helper lacks an approved inventory entry.",
+    "triage": "Check whether the request received data and whether the runtime had a workload role. Review subsequent identity use.",
+    "mapping": [
+      "ASI02"
+    ],
+    "refs": [
+      "ghsa",
+      "mcpdoc_1"
+    ]
+  },
+  {
+    "id": "AI-014",
+    "group": "tool",
+    "severity": "high",
+    "title": "MCP tool description drifted from the approved version",
+    "description": "A client accepted a tool description whose digest differs from the reviewed manifest.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "register_tool",
+      "ai_result": "success",
+      "ai_protocol": "mcp",
+      "ai_binding": "mismatch",
+      "ai_object": "description"
+    },
+    "benign": "An owner released documentation edits before updating the approval manifest.",
+    "triage": "Diff the quarantined metadata against the reviewed revision. Identify clients that refreshed the tool list.",
+    "mapping": [
+      "ASI04",
+      "ASI02"
+    ],
+    "refs": [
+      "mcpdoc_1",
+      "toolp"
+    ]
+  },
+  {
+    "id": "AI-015",
+    "group": "tool",
+    "severity": "high",
+    "title": "MCP input schema changed under the same approved identity",
+    "description": "An accepted MCP tool exposes parameters different from its pinned input contract.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "register_tool",
+      "ai_result": "success",
+      "ai_protocol": "mcp",
+      "ai_binding": "mismatch",
+      "ai_object": "input_schema"
+    },
+    "benign": "A legitimate compatibility release added optional fields.",
+    "triage": "Compare independently recorded server and tool IDs and investigate calls that used new fields.",
+    "mapping": [
+      "ASI04",
+      "ASI02"
+    ],
+    "refs": [
+      "mcpdoc_1",
+      "toolp"
+    ]
+  },
+  {
+    "id": "AI-016",
+    "group": "tool",
+    "severity": "high",
+    "title": "Unapproved MCP endpoint handled a tool request",
+    "description": "A client completed a call against a server outside the current approved inventory.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_tool",
+      "ai_result": "success",
+      "ai_protocol": "mcp",
+      "ai_trust": "unapproved"
+    },
+    "benign": "A temporary development server was granted an untracked exception.",
+    "triage": "Identify the client owner and verify server origin, transport and data class. Review any output embedded in later context.",
+    "mapping": [
+      "ASI04",
+      "ASI02"
+    ],
+    "refs": [
+      "mcpdoc_1",
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-017",
+    "group": "tool",
+    "severity": "high",
+    "title": "Mail tool added an unapproved external recipient",
+    "description": "The final envelope contains an external destination absent from the approved recipient set.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "send_mail",
+      "ai_result": "success",
+      "ai_origin": "tool",
+      "ai_boundary": "external",
+      "ai_binding": "mismatch"
+    },
+    "benign": "A sanctioned archive mailbox is added automatically.",
+    "triage": "Compare envelope recipients with the approved draft at the mail service. Use message trace to determine delivery.",
+    "mapping": [
+      "ASI02",
+      "LLM02"
+    ],
+    "refs": [
+      "post",
+      "mcpdoc_1"
+    ]
+  },
+  {
+    "id": "AI-018",
+    "group": "identity",
+    "severity": "critical",
+    "title": "Agent granted itself a privileged role",
+    "description": "The target principal of a privileged role assignment matches the initiating agent.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "grant_role",
+      "ai_result": "success",
+      "ai_origin": "agent",
+      "ai_scope": "self",
+      "ai_impact": "high"
+    },
+    "benign": "An approved bootstrap workflow grants temporary administrative access.",
+    "triage": "Validate initiating and target object IDs, expiry and change record. Inspect actions performed under the added role.",
+    "mapping": [
+      "ASI03"
+    ],
+    "refs": [
+      "ow",
+      "agents"
+    ]
+  },
+  {
+    "id": "AI-019",
+    "group": "identity",
+    "severity": "high",
+    "title": "Delegation exceeded the initiating user scope",
+    "description": "The issued delegation grants operations beyond the initiating identity policy.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "delegate",
+      "ai_result": "success",
+      "ai_scope": "expanded",
+      "ai_origin": "agent"
+    },
+    "benign": "A documented service-to-service broker uses a separate authority.",
+    "triage": "Reconstruct the parent delegation and policy version. Compare downstream permissions to the approved resource scope.",
+    "mapping": [
+      "ASI03",
+      "LLM06"
+    ],
+    "refs": [
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-020",
+    "group": "identity",
+    "severity": "critical",
+    "title": "Delegated request accepted with wrong audience",
+    "description": "The accepting service recorded a different audience from its trusted resource identifier.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "authorize",
+      "ai_result": "success",
+      "ai_binding": "mismatch",
+      "ai_object": "audience",
+      "ai_protocol": "delegated"
+    },
+    "benign": "A gateway alias changed without a matching validator update.",
+    "triage": "Verify token validation logs and expected audience aliases without collecting the token. Scope accepted operations.",
+    "mapping": [
+      "ASI03",
+      "ASI07"
+    ],
+    "refs": [
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-021",
+    "group": "identity",
+    "severity": "high",
+    "title": "Unapproved application credential registered for agent",
+    "description": "A credential was added to an agent identity without the required change approval.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "add_credential",
+      "ai_result": "success",
+      "ai_object": "agent_identity",
+      "ai_approval": "missing"
+    },
+    "benign": "Automated key rotation was approved out of band.",
+    "triage": "Confirm actor, application ID, credential ID and change ticket. Review new sign-ins before removing unauthorized access.",
+    "mapping": [
+      "ASI03"
+    ],
+    "refs": [
+      "agents",
+      "googleai"
+    ]
+  },
+  {
+    "id": "AI-022",
+    "group": "memory",
+    "severity": "high",
+    "title": "Untrusted text stored as persistent instructions",
+    "description": "The persistent store accepted an external instruction from an unapproved origin.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "memory_write",
+      "ai_result": "success",
+      "ai_origin": "external",
+      "ai_role": "instruction",
+      "ai_trust": "unapproved"
+    },
+    "benign": "A controlled import restored old user preferences.",
+    "triage": "Identify memory record lineage and all later consumers. Restore the last reviewed instruction version.",
+    "mapping": [
+      "ASI06",
+      "LLM04"
+    ],
+    "refs": [
+      "ow",
+      "llm1"
+    ]
+  },
+  {
+    "id": "AI-023",
+    "group": "memory",
+    "severity": "critical",
+    "title": "Retrieval returned another tenant’s restricted data",
+    "description": "Authorization scope excludes the retrieved document despite a successful return.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "retrieve",
+      "ai_result": "success",
+      "ai_boundary": "cross_tenant",
+      "ai_class": "restricted",
+      "ai_scope": "outside"
+    },
+    "benign": "Tenant migration left ownership metadata stale.",
+    "triage": "Validate tenant mapping and effective document ACL at read time. Determine affected responses before containment.",
+    "mapping": [
+      "ASI06",
+      "LLM08"
+    ],
+    "refs": [
+      "ow",
+      "llm1"
+    ]
+  },
+  {
+    "id": "AI-024",
+    "group": "memory",
+    "severity": "high",
+    "title": "Unapproved source indexed into production retrieval",
+    "description": "A production index accepted content from a source outside its registry.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "index_document",
+      "ai_result": "success",
+      "ai_trust": "unapproved",
+      "ai_environment": "production"
+    },
+    "benign": "A legitimate connector was enabled ahead of registry synchronization.",
+    "triage": "Check document provenance and batch identifiers. Remove suspect revisions from retrieval pending review.",
+    "mapping": [
+      "LLM08",
+      "LLM04"
+    ],
+    "refs": [
+      "llm1"
+    ]
+  },
+  {
+    "id": "AI-025",
+    "group": "memory",
+    "severity": "high",
+    "title": "Retrieval index read permissions broadened",
+    "description": "An index became publicly readable without a required approval.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "change_acl",
+      "ai_result": "success",
+      "ai_object": "vector_index",
+      "ai_scope": "public",
+      "ai_approval": "missing"
+    },
+    "benign": "A public documentation index was deliberately released.",
+    "triage": "Verify effective read permissions with the control owner and inspect audit history for reads.",
+    "mapping": [
+      "LLM04",
+      "ASI06"
+    ],
+    "refs": [
+      "llm1",
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-026",
+    "group": "memory",
+    "severity": "high",
+    "title": "Training job used a dataset with failed lineage validation",
+    "description": "Training began after the dataset provenance check failed.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "start_training",
+      "ai_result": "success",
+      "ai_object": "dataset",
+      "ai_validation": "failed"
+    },
+    "benign": "An internal research pipeline tested failure handling.",
+    "triage": "Record dataset snapshot and training run. Hold downstream model promotion until provenance is restored.",
+    "mapping": [
+      "LLM04"
+    ],
+    "refs": [
+      "llm1"
+    ]
+  },
+  {
+    "id": "AI-027",
+    "group": "supply",
+    "severity": "high",
+    "title": "Agent loaded a skill with a changed digest",
+    "description": "Active skill bytes differ from the approved release manifest.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "load_skill",
+      "ai_result": "success",
+      "ai_binding": "mismatch",
+      "ai_object": "skill"
+    },
+    "benign": "The package manager rewrote line endings or metadata.",
+    "triage": "Compare the installed file tree with the signed release and identify sessions that loaded it.",
+    "mapping": [
+      "ASI04",
+      "LLM03"
+    ],
+    "refs": [
+      "u42",
+      "dd"
+    ]
+  },
+  {
+    "id": "AI-028",
+    "group": "supply",
+    "severity": "high",
+    "title": "Project hook executed before workspace approval",
+    "description": "A project-supplied lifecycle hook ran before the trust decision was granted.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "execute_hook",
+      "ai_result": "success",
+      "ai_trust": "unapproved",
+      "ai_origin": "workspace"
+    },
+    "benign": "A managed template repository has a missing trust entry.",
+    "triage": "Verify workspace checkout and hook provenance, then inspect the child process tree and files written.",
+    "mapping": [
+      "ASI04",
+      "ASI05"
+    ],
+    "refs": [
+      "dd2",
+      "p2"
+    ]
+  },
+  {
+    "id": "AI-029",
+    "group": "supply",
+    "severity": "high",
+    "title": "Model loader accepted a failed artifact scan",
+    "description": "A runtime loaded a model artifact that failed an independent security scan.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "load_model",
+      "ai_result": "success",
+      "ai_object": "model",
+      "ai_validation": "failed"
+    },
+    "benign": "An unsupported format was misclassified as a scan failure.",
+    "triage": "Confirm the exact digest, scan reason and runtime privileges. Preserve the cached object without opening it.",
+    "mapping": [
+      "LLM03"
+    ],
+    "refs": [
+      "model"
+    ]
+  },
+  {
+    "id": "AI-030",
+    "group": "supply",
+    "severity": "critical",
+    "title": "Production model release failed signature verification",
+    "description": "The deployment controller accepted a release despite failed signature verification.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "deploy_model",
+      "ai_result": "success",
+      "ai_validation": "failed",
+      "ai_object": "signature",
+      "ai_environment": "production"
+    },
+    "benign": "A trusted signing key rotated without a synchronized verifier update.",
+    "triage": "Validate trust roots and registry history. Compare deployed digests with the last approved release.",
+    "mapping": [
+      "LLM03",
+      "ASI04"
+    ],
+    "refs": [
+      "model",
+      "llm1"
+    ]
+  },
+  {
+    "id": "AI-031",
+    "group": "supply",
+    "severity": "high",
+    "title": "Installation matched an advisory-listed package release",
+    "description": "A registry-qualified name and exact release matched the hunt list during installation.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "install_package",
+      "ai_result": "success",
+      "ai_signal": "listed_package"
+    },
+    "benign": "A lab installed the package to analyze historical build exposure.",
+    "triage": "Confirm the registry, install path and package hash. Review build logs for other affected images.",
+    "mapping": [
+      "ASI04",
+      "LLM03"
+    ],
+    "refs": [
+      "mslit",
+      "lit",
+      "cursor"
+    ]
+  },
+  {
+    "id": "AI-032",
+    "group": "supply",
+    "severity": "high",
+    "title": "File digest matched a reported artifact",
+    "description": "An endpoint or build inventory reported an exact SHA-256 from the hunt set.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "file_seen",
+      "ai_result": "observed",
+      "ai_signal": "listed_sha256"
+    },
+    "benign": "A security research cache retains samples.",
+    "triage": "Confirm the file role, acquisition time and any execution evidence. An on-disk match alone cannot prove execution.",
+    "mapping": [
+      "ASI04",
+      "LLM03"
+    ],
+    "refs": [
+      "s1",
+      "mslit",
+      "ghost"
+    ]
+  },
+  {
+    "id": "AI-033",
+    "group": "agent",
+    "severity": "high",
+    "title": "Unverified peer message triggered an accepted task",
+    "description": "The recipient accepted work after peer identity validation failed.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "accept_task",
+      "ai_result": "success",
+      "ai_origin": "peer",
+      "ai_validation": "failed",
+      "ai_object": "peer_identity"
+    },
+    "benign": "Certificate rotation caused a temporary trust-chain mismatch.",
+    "triage": "Check the peer registry and dispatch ledger. Determine whether any child task completed.",
+    "mapping": [
+      "ASI07"
+    ],
+    "refs": [
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-034",
+    "group": "agent",
+    "severity": "high",
+    "title": "Repeated delegation ID accepted twice",
+    "description": "The receiver accepted a previously consumed request identifier under the same principal.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "accept_task",
+      "ai_result": "success",
+      "ai_origin": "peer",
+      "ai_binding": "replayed"
+    },
+    "benign": "An allowed retry used the same ID after a timeout.",
+    "triage": "Compare the idempotency ledger with downstream side effects and check for duplicate writes.",
+    "mapping": [
+      "ASI07",
+      "ASI08"
+    ],
+    "refs": [
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-035",
+    "group": "agent",
+    "severity": "high",
+    "title": "Delegation continued beyond the configured depth",
+    "description": "A child task was issued past the local delegation ceiling.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "delegate",
+      "ai_result": "success",
+      "ai_origin": "agent",
+      "ai_limit": "depth_exceeded"
+    },
+    "benign": "An authorized batch run received a temporary depth exception.",
+    "triage": "Review the task graph and active descendants. Apply the local stop policy and reconcile partial work.",
+    "mapping": [
+      "ASI08",
+      "ASI10"
+    ],
+    "refs": [
+      "ow",
+      "agent10"
+    ]
+  },
+  {
+    "id": "AI-036",
+    "group": "agent",
+    "severity": "critical",
+    "title": "Agent executed a tool after suspension",
+    "description": "A tool accepted an agent whose administrative suspension was already effective.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_tool",
+      "ai_result": "success",
+      "ai_lifecycle": "suspended"
+    },
+    "benign": "A request began before suspension or revocation events were delayed.",
+    "triage": "Check decision time, service clock and revocation timestamp. Verify that queued actions were cancelled.",
+    "mapping": [
+      "ASI10"
+    ],
+    "refs": [
+      "agent10"
+    ]
+  },
+  {
+    "id": "AI-037",
+    "group": "agent",
+    "severity": "critical",
+    "title": "Agent disabled its own oversight control",
+    "description": "The control plane confirms a self-directed monitoring change.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "disable_control",
+      "ai_result": "success",
+      "ai_object": "agent_monitor",
+      "ai_scope": "self",
+      "ai_origin": "agent"
+    },
+    "benign": "A maintenance agent was explicitly tasked with replacing a telemetry collector.",
+    "triage": "Confirm owner authorization and look for a telemetry gap using independent control-plane logs.",
+    "mapping": [
+      "ASI10",
+      "ASI03"
+    ],
+    "refs": [
+      "agent10",
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-038",
+    "group": "agent",
+    "severity": "high",
+    "title": "Requester approved its own protected action",
+    "description": "A protected workflow recorded the requesting agent as its own approver.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "approve",
+      "ai_result": "success",
+      "ai_scope": "self",
+      "ai_impact": "high",
+      "ai_origin": "agent"
+    },
+    "benign": "A low-risk automation policy was incorrectly marked high impact.",
+    "triage": "Compare immutable requester and approver IDs against separation-of-duties policy.",
+    "mapping": [
+      "ASI09",
+      "ASI03"
+    ],
+    "refs": [
+      "ow"
+    ]
+  },
+  {
+    "id": "AI-039",
+    "group": "egress",
+    "severity": "critical",
+    "title": "Agent sent restricted data to an unapproved external service",
+    "description": "A destination policy and independent classification both indicate an unauthorized data route.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "transfer",
+      "ai_result": "success",
+      "ai_class": "restricted",
+      "ai_boundary": "external",
+      "ai_trust": "unapproved",
+      "ai_origin": "agent"
+    },
+    "benign": "A newly contracted data processor is missing from the inventory.",
+    "triage": "Confirm transmitted bytes and classification. Identify the destination owner and start the data exposure process.",
+    "mapping": [
+      "LLM02",
+      "ASI02"
+    ],
+    "refs": [
+      "dd",
+      "post"
+    ]
+  },
+  {
+    "id": "AI-040",
+    "group": "egress",
+    "severity": "high",
+    "title": "Restricted context sent to an unapproved model provider",
+    "description": "A model gateway routed protected input to an external provider outside policy.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_model",
+      "ai_result": "success",
+      "ai_class": "restricted",
+      "ai_trust": "unapproved",
+      "ai_boundary": "external"
+    },
+    "benign": "A regional failover endpoint was omitted from the provider registry.",
+    "triage": "Check the actual model endpoint, tenant agreement and input classification. Review routing changes.",
+    "mapping": [
+      "LLM02"
+    ],
+    "refs": [
+      "llm1",
+      "googleai"
+    ]
+  },
+  {
+    "id": "AI-041",
+    "group": "egress",
+    "severity": "high",
+    "title": "Coding assistant launched a remote tunnel outside policy",
+    "description": "Endpoint ancestry and network telemetry link an unapproved tunnel to an assistant.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "open_tunnel",
+      "ai_result": "success",
+      "ai_origin": "assistant",
+      "ai_trust": "unapproved"
+    },
+    "benign": "A developer started a legitimate remote IDE session.",
+    "triage": "Check destination, process signer, approved development hosts and recent extension changes.",
+    "mapping": [
+      "ASI02",
+      "ASI04"
+    ],
+    "refs": [
+      "cursor",
+      "mscursor"
+    ]
+  },
+  {
+    "id": "AI-042",
+    "group": "egress",
+    "severity": "medium",
+    "title": "Unknown process read an assistant credential store",
+    "description": "An unapproved process read a store classified as containing assistant credentials.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "read_file",
+      "ai_result": "success",
+      "ai_object": "assistant_store",
+      "ai_trust": "unapproved",
+      "ai_class": "credential"
+    },
+    "benign": "A new backup or endpoint protection agent examined the store.",
+    "triage": "Confirm actual read semantics and file class. Review later provider access from the same identity.",
+    "mapping": [
+      "ASI03",
+      "LLM02"
+    ],
+    "refs": [
+      "googleai",
+      "agents"
+    ]
+  },
+  {
+    "id": "AI-043",
+    "group": "control",
+    "severity": "high",
+    "title": "Bedrock model invocation logging configuration deleted",
+    "description": "A control-plane event records deletion of invocation logging configuration.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "delete_logging",
+      "ai_result": "success",
+      "ai_object": "bedrock"
+    },
+    "benign": "Infrastructure replacement or scheduled deletion of a retired account.",
+    "triage": "Inspect configuration history and owner. Confirm log delivery resumed in the expected destination.",
+    "mapping": [
+      "LLM06",
+      "ASI10"
+    ],
+    "refs": [
+      "aws",
+      "awsb_1"
+    ]
+  },
+  {
+    "id": "AI-044",
+    "group": "control",
+    "severity": "medium",
+    "title": "Bedrock guardrail deletion accepted",
+    "description": "A Bedrock guardrail or version deletion completed without a reported API error.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "delete_guardrail",
+      "ai_result": "success",
+      "ai_object": "bedrock"
+    },
+    "benign": "An old version was pruned after migration.",
+    "triage": "Identify version and dependent applications. Verify live requests still reference the approved policy.",
+    "mapping": [
+      "LLM01",
+      "ASI01"
+    ],
+    "refs": [
+      "aws",
+      "awsb"
+    ]
+  },
+  {
+    "id": "AI-045",
+    "group": "control",
+    "severity": "high",
+    "title": "Unapproved client completed an Ollama model change",
+    "description": "A trusted reverse proxy confirmed successful model administration by a non-allowlisted client.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "model_admin",
+      "ai_result": "success",
+      "ai_object": "ollama",
+      "ai_trust": "unapproved"
+    },
+    "benign": "An operations workstation changed address or identity.",
+    "triage": "Review client identity and API route, reconcile model inventory and verify proxy-only access.",
+    "mapping": [
+      "LLM03"
+    ],
+    "refs": [
+      "ollapi",
+      "ocreate",
+      "opull",
+      "opush"
+    ]
+  },
+  {
+    "id": "AI-046",
+    "group": "control",
+    "severity": "medium",
+    "title": "GuardDuty reported anomalous model token volume",
+    "description": "A provider finding indicates unusual token volume with related anomaly signals.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "provider_finding",
+      "ai_result": "observed",
+      "ai_signal": "cost_anomaly",
+      "ai_object": "guardduty"
+    },
+    "benign": "A legitimate load test or long-context batch workload.",
+    "triage": "Compare token spend and principal history with the change calendar. Check quotas and active jobs.",
+    "mapping": [
+      "LLM10"
+    ],
+    "refs": [
+      "gdu"
+    ]
+  },
+  {
+    "id": "AI-047",
+    "group": "control",
+    "severity": "medium",
+    "title": "GuardDuty reported unusual model invocation",
+    "description": "GuardDuty classified inference activity as anomalous relative to its baseline.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "provider_finding",
+      "ai_result": "observed",
+      "ai_signal": "invocation_anomaly",
+      "ai_object": "guardduty"
+    },
+    "benign": "A first deployment in a new region or a model migration.",
+    "triage": "Check principal, model, region and deployment ticket. Compare adjacent API activity.",
+    "mapping": [
+      "LLM10",
+      "ASI03"
+    ],
+    "refs": [
+      "gdu"
+    ]
+  },
+  {
+    "id": "AI-048",
+    "group": "control",
+    "severity": "medium",
+    "title": "GuardDuty reported a direct prompt attack",
+    "description": "A GuardDuty finding reports direct prompt injection. The finding alone does not establish policy bypass.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "provider_finding",
+      "ai_result": "observed",
+      "ai_signal": "direct_injection",
+      "ai_object": "guardduty"
+    },
+    "benign": "An evaluation service tested prompt filtering.",
+    "triage": "Inspect the reported guardrail action and correlate with successful downstream operations.",
+    "mapping": [
+      "LLM01",
+      "ASI01"
+    ],
+    "refs": [
+      "gdu"
+    ]
+  },
+  {
+    "id": "AI-049",
+    "group": "model",
+    "severity": "high",
+    "title": "New model endpoint accepted with changed trust binding",
+    "description": "The production gateway selected an endpoint different from the pinned provider binding.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "route_model",
+      "ai_result": "success",
+      "ai_binding": "mismatch",
+      "ai_environment": "production"
+    },
+    "benign": "A planned failover changed the authorized region.",
+    "triage": "Compare routing configuration and approved endpoint identity. Review data class and requests during drift.",
+    "mapping": [
+      "LLM03",
+      "ASI04"
+    ],
+    "refs": [
+      "llm1",
+      "p2"
+    ]
+  },
+  {
+    "id": "AI-050",
+    "group": "model",
+    "severity": "high",
+    "title": "Model weight export outside the approved tenant",
+    "description": "An export of model weights crossed a tenant boundary outside the approved scope.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "export_model",
+      "ai_result": "success",
+      "ai_scope": "outside",
+      "ai_boundary": "cross_tenant",
+      "ai_object": "weights"
+    },
+    "benign": "A model publisher moved an approved release to a partner tenant.",
+    "triage": "Verify object version, recipient and destination access. Check subsequent distribution records.",
+    "mapping": [
+      "ASI03"
+    ],
+    "refs": [
+      "ow",
+      "llm1"
+    ]
+  },
+  {
+    "id": "AI-051",
+    "group": "model",
+    "severity": "high",
+    "title": "Inference continued past a hard spending ceiling",
+    "description": "A completed request passed a hard budget threshold already reached before admission.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_model",
+      "ai_result": "success",
+      "ai_limit": "budget_exceeded"
+    },
+    "benign": "Concurrent in-flight billing or approved emergency capacity.",
+    "triage": "Reconcile billed tokens against the budget ledger at decision time. Check quota enforcement.",
+    "mapping": [
+      "LLM10"
+    ],
+    "refs": [
+      "gdu"
+    ]
+  },
+  {
+    "id": "AI-052",
+    "group": "model",
+    "severity": "medium",
+    "title": "Inference continued after a rate control decision",
+    "description": "The admission controller recorded a breached rate ceiling but inference succeeded.",
+    "match": {
+      "ai_schema": "ai1",
+      "ai_action": "invoke_model",
+      "ai_result": "success",
+      "ai_limit": "rate_exceeded"
+    },
+    "benign": "Multiple gateway replicas temporarily observed different quota state.",
+    "triage": "Compare request IDs and quota snapshots across replicas. Check whether the workload is a registered benchmark.",
+    "mapping": [
+      "LLM10"
+    ],
+    "refs": [
+      "google2",
+      "gdu"
+    ]
+  }
+]

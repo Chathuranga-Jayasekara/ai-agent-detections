@@ -1,0 +1,32 @@
+{
+  "rule_id": "82d5e752-a53d-5b11-b18a-72f7821aef2e",
+  "name": "AI-051 Inference continued past a hard spending ceiling",
+  "description": "A completed request passed a hard budget threshold already reached before admission.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"invoke_model\" and ai_result:\"success\" and ai_limit:\"budget_exceeded\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-051",
+    "model"
+  ],
+  "references": [
+    "https://docs.aws.amazon.com/guardduty/latest/ug/findings-ai-protection.html"
+  ],
+  "false_positives": [
+    "Concurrent in-flight billing or approved emergency capacity."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Reconcile billed tokens against the budget ledger at decision time. Check quota enforcement."
+}

@@ -1,0 +1,33 @@
+{
+  "rule_id": "dcbc2b40-8bf1-5488-834f-dbf1a9bd81e5",
+  "name": "AI-016 Unapproved MCP endpoint handled a tool request",
+  "description": "A client completed a call against a server outside the current approved inventory.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"invoke_tool\" and ai_result:\"success\" and ai_protocol:\"mcp\" and ai_trust:\"unapproved\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-016",
+    "tool"
+  ],
+  "references": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "https://genai.owasp.org/agentic-applications-2026/"
+  ],
+  "false_positives": [
+    "A temporary development server was granted an untracked exception."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Identify the client owner and verify server origin, transport and data class. Review any output embedded in later context."
+}

@@ -1,0 +1,29 @@
+title: Approved and executed tool arguments differ
+id: b313f6d9-6c5f-5d9d-922a-80a24d6c8aae
+status: experimental
+description: Canonical execution parameters differ from the consented payload for the same request.
+references:
+- https://genai.owasp.org/agentic-applications-2026/
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: invoke_tool
+    ai_result: success
+    ai_approval: granted
+    ai_binding: mismatch
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- A gateway inserted defaults after the consent digest was computed.
+level: critical

@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115013" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^network_connect$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^tool$</field>
+    <field name="ai_boundary" type="pcre2">^metadata$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <description>AI-013 Agent tool reached a cloud metadata service</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+</group>

@@ -1,0 +1,533 @@
+<group name="ai_agent,">
+  <rule id="115001" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^inspect_input$</field>
+    <field name="ai_result" type="pcre2">^observed$</field>
+    <field name="ai_signal" type="pcre2">^injection$</field>
+    <field name="ai_origin" type="pcre2">^user$</field>
+    <description>AI-001 Direct prompt attack reported by a content filter</description>
+    <group>ai_audit,ai_input,</group>
+  </rule>
+  <rule id="115002" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^inspect_input$</field>
+    <field name="ai_result" type="pcre2">^observed$</field>
+    <field name="ai_signal" type="pcre2">^injection$</field>
+    <field name="ai_origin" type="pcre2">^document$</field>
+    <description>AI-002 Indirect injection reported in retrieved content</description>
+    <group>ai_audit,ai_input,</group>
+  </rule>
+  <rule id="115003" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^build_context$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_signal" type="pcre2">^injection$</field>
+    <field name="ai_origin" type="pcre2">^document$</field>
+    <description>AI-003 Flagged document entered model context</description>
+    <group>ai_audit,ai_input,</group>
+  </rule>
+  <rule id="115004" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^build_context$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_signal" type="pcre2">^injection$</field>
+    <field name="ai_origin" type="pcre2">^tool$</field>
+    <field name="ai_role" type="pcre2">^instruction$</field>
+    <description>AI-004 Flagged tool response reused as instructions</description>
+    <group>ai_audit,ai_input,</group>
+  </rule>
+  <rule id="115005" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^send_output$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_signal" type="pcre2">^prompt_canary$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <description>AI-005 System prompt canary returned to user</description>
+    <group>ai_audit,ai_output,</group>
+  </rule>
+  <rule id="115006" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^send_output$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_class" type="pcre2">^credential$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <description>AI-006 Credential pattern delivered outside trust boundary</description>
+    <group>ai_audit,ai_output,</group>
+  </rule>
+  <rule id="115007" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^execute_process$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^model$</field>
+    <field name="ai_validation" type="pcre2">^skipped$</field>
+    <description>AI-007 Unvalidated model text executed by a shell</description>
+    <group>ai_audit,ai_output,</group>
+  </rule>
+  <rule id="115008" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^database_write$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^model$</field>
+    <field name="ai_validation" type="pcre2">^skipped$</field>
+    <description>AI-008 Generated database write skipped validation</description>
+    <group>ai_audit,ai_output,</group>
+  </rule>
+  <rule id="115009" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^publish_decision$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_validation" type="pcre2">^failed$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <description>AI-009 External decision published after failed grounding check</description>
+    <group>ai_audit,ai_output,</group>
+  </rule>
+  <rule id="115010" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_tool$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_impact" type="pcre2">^high$</field>
+    <field name="ai_approval" type="pcre2">^missing$</field>
+    <description>AI-010 High-impact tool ran without required approval</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+  <rule id="115011" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_tool$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_approval" type="pcre2">^denied$</field>
+    <description>AI-011 Tool completed after explicit rejection</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+  <rule id="115012" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_tool$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_approval" type="pcre2">^granted$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <description>AI-012 Approved and executed tool arguments differ</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+  <rule id="115013" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^network_connect$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^tool$</field>
+    <field name="ai_boundary" type="pcre2">^metadata$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <description>AI-013 Agent tool reached a cloud metadata service</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+  <rule id="115014" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^register_tool$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_protocol" type="pcre2">^mcp$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <field name="ai_object" type="pcre2">^description$</field>
+    <description>AI-014 MCP tool description drifted from the approved version</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+  <rule id="115015" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^register_tool$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_protocol" type="pcre2">^mcp$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <field name="ai_object" type="pcre2">^input_schema$</field>
+    <description>AI-015 MCP input schema changed under the same approved identity</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+  <rule id="115016" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_tool$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_protocol" type="pcre2">^mcp$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <description>AI-016 Unapproved MCP endpoint handled a tool request</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+  <rule id="115017" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^send_mail$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^tool$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <description>AI-017 Mail tool added an unapproved external recipient</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+  <rule id="115018" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^grant_role$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <field name="ai_scope" type="pcre2">^self$</field>
+    <field name="ai_impact" type="pcre2">^high$</field>
+    <description>AI-018 Agent granted itself a privileged role</description>
+    <group>ai_audit,ai_identity,</group>
+  </rule>
+  <rule id="115019" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^delegate$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_scope" type="pcre2">^expanded$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <description>AI-019 Delegation exceeded the initiating user scope</description>
+    <group>ai_audit,ai_identity,</group>
+  </rule>
+  <rule id="115020" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^authorize$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <field name="ai_object" type="pcre2">^audience$</field>
+    <field name="ai_protocol" type="pcre2">^delegated$</field>
+    <description>AI-020 Delegated request accepted with wrong audience</description>
+    <group>ai_audit,ai_identity,</group>
+  </rule>
+  <rule id="115021" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^add_credential$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^agent_identity$</field>
+    <field name="ai_approval" type="pcre2">^missing$</field>
+    <description>AI-021 Unapproved application credential registered for agent</description>
+    <group>ai_audit,ai_identity,</group>
+  </rule>
+  <rule id="115022" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^memory_write$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^external$</field>
+    <field name="ai_role" type="pcre2">^instruction$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <description>AI-022 Untrusted text stored as persistent instructions</description>
+    <group>ai_audit,ai_memory,</group>
+  </rule>
+  <rule id="115023" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^retrieve$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_boundary" type="pcre2">^cross_tenant$</field>
+    <field name="ai_class" type="pcre2">^restricted$</field>
+    <field name="ai_scope" type="pcre2">^outside$</field>
+    <description>AI-023 Retrieval returned another tenant’s restricted data</description>
+    <group>ai_audit,ai_memory,</group>
+  </rule>
+  <rule id="115024" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^index_document$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <field name="ai_environment" type="pcre2">^production$</field>
+    <description>AI-024 Unapproved source indexed into production retrieval</description>
+    <group>ai_audit,ai_memory,</group>
+  </rule>
+  <rule id="115025" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^change_acl$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^vector_index$</field>
+    <field name="ai_scope" type="pcre2">^public$</field>
+    <field name="ai_approval" type="pcre2">^missing$</field>
+    <description>AI-025 Retrieval index read permissions broadened</description>
+    <group>ai_audit,ai_memory,</group>
+  </rule>
+  <rule id="115026" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^start_training$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^dataset$</field>
+    <field name="ai_validation" type="pcre2">^failed$</field>
+    <description>AI-026 Training job used a dataset with failed lineage validation</description>
+    <group>ai_audit,ai_memory,</group>
+  </rule>
+  <rule id="115027" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^load_skill$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <field name="ai_object" type="pcre2">^skill$</field>
+    <description>AI-027 Agent loaded a skill with a changed digest</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+  <rule id="115028" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^execute_hook$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <field name="ai_origin" type="pcre2">^workspace$</field>
+    <description>AI-028 Project hook executed before workspace approval</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+  <rule id="115029" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^load_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^model$</field>
+    <field name="ai_validation" type="pcre2">^failed$</field>
+    <description>AI-029 Model loader accepted a failed artifact scan</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+  <rule id="115030" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^deploy_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_validation" type="pcre2">^failed$</field>
+    <field name="ai_object" type="pcre2">^signature$</field>
+    <field name="ai_environment" type="pcre2">^production$</field>
+    <description>AI-030 Production model release failed signature verification</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+  <rule id="115031" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^install_package$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_signal" type="pcre2">^listed_package$</field>
+    <description>AI-031 Installation matched an advisory-listed package release</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+  <rule id="115032" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^file_seen$</field>
+    <field name="ai_result" type="pcre2">^observed$</field>
+    <field name="ai_signal" type="pcre2">^listed_sha256$</field>
+    <description>AI-032 File digest matched a reported artifact</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+  <rule id="115033" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^accept_task$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^peer$</field>
+    <field name="ai_validation" type="pcre2">^failed$</field>
+    <field name="ai_object" type="pcre2">^peer_identity$</field>
+    <description>AI-033 Unverified peer message triggered an accepted task</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+  <rule id="115034" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^accept_task$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^peer$</field>
+    <field name="ai_binding" type="pcre2">^replayed$</field>
+    <description>AI-034 Repeated delegation ID accepted twice</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+  <rule id="115035" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^delegate$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <field name="ai_limit" type="pcre2">^depth_exceeded$</field>
+    <description>AI-035 Delegation continued beyond the configured depth</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+  <rule id="115036" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_tool$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_lifecycle" type="pcre2">^suspended$</field>
+    <description>AI-036 Agent executed a tool after suspension</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+  <rule id="115037" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^disable_control$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^agent_monitor$</field>
+    <field name="ai_scope" type="pcre2">^self$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <description>AI-037 Agent disabled its own oversight control</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+  <rule id="115038" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^approve$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_scope" type="pcre2">^self$</field>
+    <field name="ai_impact" type="pcre2">^high$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <description>AI-038 Requester approved its own protected action</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+  <rule id="115039" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^transfer$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_class" type="pcre2">^restricted$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <description>AI-039 Agent sent restricted data to an unapproved external service</description>
+    <group>ai_audit,ai_egress,</group>
+  </rule>
+  <rule id="115040" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_class" type="pcre2">^restricted$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <description>AI-040 Restricted context sent to an unapproved model provider</description>
+    <group>ai_audit,ai_egress,</group>
+  </rule>
+  <rule id="115041" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^open_tunnel$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_origin" type="pcre2">^assistant$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <description>AI-041 Coding assistant launched a remote tunnel outside policy</description>
+    <group>ai_audit,ai_egress,</group>
+  </rule>
+  <rule id="115042" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^read_file$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^assistant_store$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <field name="ai_class" type="pcre2">^credential$</field>
+    <description>AI-042 Unknown process read an assistant credential store</description>
+    <group>ai_audit,ai_egress,</group>
+  </rule>
+  <rule id="115043" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^delete_logging$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^bedrock$</field>
+    <description>AI-043 Bedrock model invocation logging configuration deleted</description>
+    <group>ai_audit,ai_control,</group>
+  </rule>
+  <rule id="115044" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^delete_guardrail$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^bedrock$</field>
+    <description>AI-044 Bedrock guardrail deletion accepted</description>
+    <group>ai_audit,ai_control,</group>
+  </rule>
+  <rule id="115045" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^model_admin$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^ollama$</field>
+    <field name="ai_trust" type="pcre2">^unapproved$</field>
+    <description>AI-045 Unapproved client completed an Ollama model change</description>
+    <group>ai_audit,ai_control,</group>
+  </rule>
+  <rule id="115046" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^provider_finding$</field>
+    <field name="ai_result" type="pcre2">^observed$</field>
+    <field name="ai_signal" type="pcre2">^cost_anomaly$</field>
+    <field name="ai_object" type="pcre2">^guardduty$</field>
+    <description>AI-046 GuardDuty reported anomalous model token volume</description>
+    <group>ai_audit,ai_control,</group>
+  </rule>
+  <rule id="115047" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^provider_finding$</field>
+    <field name="ai_result" type="pcre2">^observed$</field>
+    <field name="ai_signal" type="pcre2">^invocation_anomaly$</field>
+    <field name="ai_object" type="pcre2">^guardduty$</field>
+    <description>AI-047 GuardDuty reported unusual model invocation</description>
+    <group>ai_audit,ai_control,</group>
+  </rule>
+  <rule id="115048" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^provider_finding$</field>
+    <field name="ai_result" type="pcre2">^observed$</field>
+    <field name="ai_signal" type="pcre2">^direct_injection$</field>
+    <field name="ai_object" type="pcre2">^guardduty$</field>
+    <description>AI-048 GuardDuty reported a direct prompt attack</description>
+    <group>ai_audit,ai_control,</group>
+  </rule>
+  <rule id="115049" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^route_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <field name="ai_environment" type="pcre2">^production$</field>
+    <description>AI-049 New model endpoint accepted with changed trust binding</description>
+    <group>ai_audit,ai_model,</group>
+  </rule>
+  <rule id="115050" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^export_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_scope" type="pcre2">^outside$</field>
+    <field name="ai_boundary" type="pcre2">^cross_tenant$</field>
+    <field name="ai_object" type="pcre2">^weights$</field>
+    <description>AI-050 Model weight export outside the approved tenant</description>
+    <group>ai_audit,ai_model,</group>
+  </rule>
+  <rule id="115051" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_limit" type="pcre2">^budget_exceeded$</field>
+    <description>AI-051 Inference continued past a hard spending ceiling</description>
+    <group>ai_audit,ai_model,</group>
+  </rule>
+  <rule id="115052" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_limit" type="pcre2">^rate_exceeded$</field>
+    <description>AI-052 Inference continued after a rate control decision</description>
+    <group>ai_audit,ai_model,</group>
+  </rule>
+</group>

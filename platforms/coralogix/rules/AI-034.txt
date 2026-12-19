@@ -1,0 +1,6 @@
+source logs
+| filter $d.ai_schema == 'ai1'
+| filter $d.ai_action == 'accept_task'
+| filter $d.ai_result == 'success'
+| filter $d.ai_origin == 'peer'
+| filter $d.ai_binding == 'replayed'

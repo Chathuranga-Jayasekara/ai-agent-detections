@@ -1,0 +1,2 @@
+sourcetype=aws:cloudtrail eventSource="bedrock.amazonaws.com" (eventName="DeleteGuardrail" OR eventName="DeleteModelInvocationLoggingConfiguration") NOT errorCode=*
+| table _time eventID recipientAccountId awsRegion eventName userIdentity.arn sourceIPAddress

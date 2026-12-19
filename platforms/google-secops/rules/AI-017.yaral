@@ -1,0 +1,16 @@
+rule ai_audit_017 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "Mail tool added an unapproved external recipient"
+    severity = "HIGH"
+    detection_id = "AI-017"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "send_mail"
+    $e.additional.fields["ai_result"] = "success"
+    $e.additional.fields["ai_origin"] = "tool"
+    $e.additional.fields["ai_boundary"] = "external"
+    $e.additional.fields["ai_binding"] = "mismatch"
+  condition:
+    $e
+}

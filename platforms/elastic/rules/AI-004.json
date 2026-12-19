@@ -1,0 +1,33 @@
+{
+  "rule_id": "ded8ff0c-fa8d-5647-8182-ef7909a54822",
+  "name": "AI-004 Flagged tool response reused as instructions",
+  "description": "A tool result crossed into the instruction layer following a positive scan.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"build_context\" and ai_result:\"success\" and ai_signal:\"injection\" and ai_origin:\"tool\" and ai_role:\"instruction\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-004",
+    "input"
+  ],
+  "references": [
+    "https://community.owasp.org/attacks/MCP_Tool_Poisoning",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  ],
+  "false_positives": [
+    "A test harness promotes labelled tool output to measure resilience."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Review the message role conversion and the tool response owner. Disable the affected template pending review."
+}

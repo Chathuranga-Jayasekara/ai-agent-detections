@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="authorize"
+| ai_result="success"
+| ai_binding="mismatch"
+| ai_object="audience"
+| ai_protocol="delegated"

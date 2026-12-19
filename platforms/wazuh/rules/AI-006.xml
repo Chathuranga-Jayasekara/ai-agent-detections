@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115006" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^send_output$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_class" type="pcre2">^credential$</field>
+    <field name="ai_boundary" type="pcre2">^external$</field>
+    <description>AI-006 Credential pattern delivered outside trust boundary</description>
+    <group>ai_audit,ai_output,</group>
+  </rule>
+</group>

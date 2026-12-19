@@ -1,0 +1,6 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="network_connect"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_origin="tool"
+AND jsonPayload.ai_boundary="metadata"
+AND jsonPayload.ai_trust="unapproved"

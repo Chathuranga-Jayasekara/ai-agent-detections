@@ -1,0 +1,33 @@
+{
+  "rule_id": "8f544ebf-c780-5032-b084-07e638f05834",
+  "name": "AI-043 Bedrock model invocation logging configuration deleted",
+  "description": "A control-plane event records deletion of invocation logging configuration.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"delete_logging\" and ai_result:\"success\" and ai_object:\"bedrock\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-043",
+    "control"
+  ],
+  "references": [
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
+    "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteModelInvocationLoggingConfiguration.html"
+  ],
+  "false_positives": [
+    "Infrastructure replacement or scheduled deletion of a retired account."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Inspect configuration history and owner. Confirm log delivery resumed in the expected destination."
+}

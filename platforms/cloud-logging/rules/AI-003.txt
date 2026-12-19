@@ -1,0 +1,5 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="build_context"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_signal="injection"
+AND jsonPayload.ai_origin="document"

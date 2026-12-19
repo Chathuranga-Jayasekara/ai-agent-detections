@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115019" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^delegate$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_scope" type="pcre2">^expanded$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <description>AI-019 Delegation exceeded the initiating user scope</description>
+    <group>ai_audit,ai_identity,</group>
+  </rule>
+</group>

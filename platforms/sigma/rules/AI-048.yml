@@ -1,0 +1,30 @@
+title: GuardDuty reported a direct prompt attack
+id: 4fcb1772-13ed-5d3f-b10c-aea748336b07
+status: experimental
+description: A GuardDuty finding reports direct prompt injection. The finding alone does not establish policy
+  bypass.
+references:
+- https://docs.aws.amazon.com/guardduty/latest/ug/findings-ai-protection.html
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: provider_finding
+    ai_result: observed
+    ai_signal: direct_injection
+    ai_object: guardduty
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- An evaluation service tested prompt filtering.
+level: medium

@@ -1,0 +1,28 @@
+title: Office or script host connects to the default Ollama port
+id: 0b84176a-d72e-508b-a59b-5beaefe96600
+status: experimental
+description: Office or script host connects to the default Ollama port. Investigate
+  in context before taking action.
+author: AI Agent Detections contributors
+date: '2026-12-19'
+references:
+- https://docs.ollama.com/faq
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \WINWORD.EXE
+    - \EXCEL.EXE
+    - \OUTLOOK.EXE
+    - \mshta.exe
+    - \wscript.exe
+    - \cscript.exe
+    Initiated: 'true'
+    DestinationPort: 11434
+  condition: selection
+falsepositives:
+- Approved local inference integration or unrelated service on the same port.
+level: medium

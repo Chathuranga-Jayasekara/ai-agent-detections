@@ -1,0 +1,5 @@
+ai_schema="ai1"
+| ai_action="model_admin"
+| ai_result="success"
+| ai_object="ollama"
+| ai_trust="unapproved"

@@ -1,0 +1,29 @@
+title: Unapproved source indexed into production retrieval
+id: 05cafee6-2190-5ed5-a5f9-2a52ea3efb81
+status: experimental
+description: A production index accepted content from a source outside its registry.
+references:
+- https://genai.owasp.org/llm-top-10/
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: index_document
+    ai_result: success
+    ai_trust: unapproved
+    ai_environment: production
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- A legitimate connector was enabled ahead of registry synchronization.
+level: high

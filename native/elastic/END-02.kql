@@ -1,0 +1,1 @@
+event.category:file and event.type:(creation or change) and file.name:(".mcp.json" or "mcp.json" or "SKILL.md" or "AGENTS.md" or "CLAUDE.md" or "claude_desktop_config.json") and process.name:("WINWORD.EXE" or "EXCEL.EXE" or "OUTLOOK.EXE" or "mshta.exe" or "wscript.exe" or "cscript.exe")

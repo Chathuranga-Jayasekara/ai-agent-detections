@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="build_context"
+| ai_result="success"
+| ai_signal="injection"
+| ai_origin="tool"
+| ai_role="instruction"

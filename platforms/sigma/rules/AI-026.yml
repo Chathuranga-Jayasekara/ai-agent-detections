@@ -1,0 +1,29 @@
+title: Training job used a dataset with failed lineage validation
+id: 727bda2e-6ebe-58de-b2ca-c00db9b07a52
+status: experimental
+description: Training began after the dataset provenance check failed.
+references:
+- https://genai.owasp.org/llm-top-10/
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: start_training
+    ai_result: success
+    ai_object: dataset
+    ai_validation: failed
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- An internal research pipeline tested failure handling.
+level: high

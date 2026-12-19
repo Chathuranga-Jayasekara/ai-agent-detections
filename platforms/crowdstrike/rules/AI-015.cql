@@ -1,0 +1,6 @@
+ai_schema="ai1"
+| ai_action="register_tool"
+| ai_result="success"
+| ai_protocol="mcp"
+| ai_binding="mismatch"
+| ai_object="input_schema"

@@ -1,0 +1,32 @@
+{
+  "rule_id": "0372fe62-5cbc-5e95-90f6-aba8bfa2c7ad",
+  "name": "AI-008 Generated database write skipped validation",
+  "description": "A database audit event confirms a write sourced from unvalidated generated text.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"database_write\" and ai_result:\"success\" and ai_origin:\"model\" and ai_validation:\"skipped\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-008",
+    "output"
+  ],
+  "references": [
+    "https://genai.owasp.org/llm-top-10/"
+  ],
+  "false_positives": [
+    "A migration bot in an isolated development database."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Verify target schema, transaction ID and row count. Preserve the audit trail and determine rollback scope."
+}

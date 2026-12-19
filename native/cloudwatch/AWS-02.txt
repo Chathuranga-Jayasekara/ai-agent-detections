@@ -1,0 +1,3 @@
+fields @timestamp, detail.id, detail.type, detail.accountId, detail.region, detail.severity
+| filter source = "aws.guardduty" and detail.type in ["Impact:IAMUser/AnomalousModelInvocation","Impact:IAMUser/CostHarvesting","Impact:IAMUser/PromptInjection.Direct"]
+| sort @timestamp desc

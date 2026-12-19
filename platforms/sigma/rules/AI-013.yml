@@ -1,0 +1,31 @@
+title: Agent tool reached a cloud metadata service
+id: a0bf3442-531a-5a50-ac90-f37a0fa4e53e
+status: experimental
+description: Workload telemetry shows a tool outside the identity allowlist contacting a metadata service.
+references:
+- https://github.com/advisories/GHSA-556m-xfwj-7wff
+- https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: network_connect
+    ai_result: success
+    ai_origin: tool
+    ai_boundary: metadata
+    ai_trust: unapproved
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- A newly deployed identity helper lacks an approved inventory entry.
+level: high

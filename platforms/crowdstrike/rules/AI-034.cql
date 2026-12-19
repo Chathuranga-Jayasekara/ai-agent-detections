@@ -1,0 +1,5 @@
+ai_schema="ai1"
+| ai_action="accept_task"
+| ai_result="success"
+| ai_origin="peer"
+| ai_binding="replayed"

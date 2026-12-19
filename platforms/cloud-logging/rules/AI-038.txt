@@ -1,0 +1,6 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="approve"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_scope="self"
+AND jsonPayload.ai_impact="high"
+AND jsonPayload.ai_origin="agent"

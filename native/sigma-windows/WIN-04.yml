@@ -1,0 +1,25 @@
+title: Python startup hook name associated with a LiteLLM incident
+id: 3fc784ad-a395-561a-9c51-ae5f07a865e5
+status: experimental
+description: Python startup hook name associated with a LiteLLM incident. Investigate
+  in context before taking action.
+author: AI Agent Detections contributors
+date: '2026-12-19'
+references:
+- https://www.microsoft.com/en-us/security/blog/2026/10/23/inside-the-litellm-1-107-0-supply-chain-compromise-credential-theft-through-python-startup-hooks/
+- https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|contains:
+    - \site-packages\
+    - \dist-packages\
+    TargetFilename|endswith:
+    - \litellm_init.pth
+    - \cook.pth
+  condition: selection
+falsepositives:
+- Unrelated Python package with the same filename.
+level: medium

@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115015" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^register_tool$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_protocol" type="pcre2">^mcp$</field>
+    <field name="ai_binding" type="pcre2">^mismatch$</field>
+    <field name="ai_object" type="pcre2">^input_schema$</field>
+    <description>AI-015 MCP input schema changed under the same approved identity</description>
+    <group>ai_audit,ai_tool,</group>
+  </rule>
+</group>

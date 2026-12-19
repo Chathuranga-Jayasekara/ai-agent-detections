@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115038" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^approve$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_scope" type="pcre2">^self$</field>
+    <field name="ai_impact" type="pcre2">^high$</field>
+    <field name="ai_origin" type="pcre2">^agent$</field>
+    <description>AI-038 Requester approved its own protected action</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+</group>

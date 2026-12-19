@@ -1,0 +1,11 @@
+<group name="ai_agent,">
+  <rule id="115036" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^invoke_tool$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_lifecycle" type="pcre2">^suspended$</field>
+    <description>AI-036 Agent executed a tool after suspension</description>
+    <group>ai_audit,ai_agent,</group>
+  </rule>
+</group>

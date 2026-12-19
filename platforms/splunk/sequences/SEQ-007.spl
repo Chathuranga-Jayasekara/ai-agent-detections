@@ -1,0 +1,8 @@
+index=ai_events sourcetype=ai:audit ((ai_schema="ai1" AND ai_action="build_context" AND ai_result="success" AND ai_signal="injection" AND ai_origin="tool" AND ai_role="instruction") OR (ai_schema="ai1" AND ai_action="execute_process" AND ai_result="success" AND ai_origin="model" AND ai_validation="skipped"))
+| where len(ai_org)>0 AND len(ai_actor)>0 AND len(ai_run)>0 AND len(ai_event_id)>0 AND isnum(ai_ts)
+| eval step=if(ai_schema="ai1" AND ai_action="build_context" AND ai_result="success" AND ai_signal="injection" AND ai_origin="tool" AND ai_role="instruction",1,0)
+| sort 0 +num(ai_ts) +num(step) +str(ai_event_id)
+| streamstats current=f last(eval(if(step=1,ai_ts,null()))) AS first_s last(eval(if(step=1,ai_event_id,null()))) AS first_id BY ai_org ai_actor ai_run
+| where step=0 AND ai_event_id!=first_id AND ai_ts>first_s AND ai_ts<=first_s+180
+| eval elapsed_seconds=ai_ts-first_s
+| table _time ai_org ai_actor ai_run first_id ai_event_id elapsed_seconds

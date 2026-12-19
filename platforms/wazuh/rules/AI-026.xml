@@ -1,0 +1,12 @@
+<group name="ai_agent,">
+  <rule id="115026" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^start_training$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_object" type="pcre2">^dataset$</field>
+    <field name="ai_validation" type="pcre2">^failed$</field>
+    <description>AI-026 Training job used a dataset with failed lineage validation</description>
+    <group>ai_audit,ai_memory,</group>
+  </rule>
+</group>

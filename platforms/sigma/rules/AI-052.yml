@@ -1,0 +1,29 @@
+title: Inference continued after a rate control decision
+id: 137b078f-3ad0-5bc7-a652-d0c7b091bd7b
+status: experimental
+description: The admission controller recorded a breached rate ceiling but inference succeeded.
+references:
+- https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use
+- https://docs.aws.amazon.com/guardduty/latest/ug/findings-ai-protection.html
+author: AI Agent Detections contributors
+date: '2026-12-19'
+logsource:
+  product: ai_audit
+  service: normalized
+  definition: Map ai1 fields from schemas/event.schema.json as exact strings.
+detection:
+  selection:
+    ai_schema: ai1
+    ai_action: invoke_model
+    ai_result: success
+    ai_limit: rate_exceeded
+  condition: selection
+fields:
+- ai_org
+- ai_event_id
+- ai_actor
+- ai_run
+- ai_source
+falsepositives:
+- Multiple gateway replicas temporarily observed different quota state.
+level: medium

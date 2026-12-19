@@ -1,0 +1,15 @@
+rule ai_audit_041 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "Coding assistant launched a remote tunnel outside policy"
+    severity = "HIGH"
+    detection_id = "AI-041"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "open_tunnel"
+    $e.additional.fields["ai_result"] = "success"
+    $e.additional.fields["ai_origin"] = "assistant"
+    $e.additional.fields["ai_trust"] = "unapproved"
+  condition:
+    $e
+}

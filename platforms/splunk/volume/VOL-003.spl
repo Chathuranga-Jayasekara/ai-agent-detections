@@ -1,0 +1,5 @@
+index=ai_events sourcetype=ai:audit ai_schema="ai1" ai_action="invoke_model" ai_result="success"
+| where len(ai_org)>0 AND len(ai_actor)>0 AND len(ai_source)>0 AND len(ai_event_id)>0 AND isnum(ai_ts)
+| eval window_s=floor(ai_ts/300)*300
+| stats dc(ai_event_id) as hits BY ai_org ai_actor ai_source window_s
+| where hits >= 300

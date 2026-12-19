@@ -1,0 +1,5 @@
+ai_schema="ai1"
+| ai_action="delegate"
+| ai_result="success"
+| ai_scope="expanded"
+| ai_origin="agent"

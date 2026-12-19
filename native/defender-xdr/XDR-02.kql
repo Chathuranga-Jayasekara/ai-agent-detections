@@ -1,0 +1,5 @@
+DeviceFileEvents
+| where ActionType in ("FileCreated","FileModified","FileRenamed")
+| where FileName in~ ("authorized_keys","administrators_authorized_keys","com.apple.sysmond.plist")
+| where InitiatingProcessFileName in~ ("cursor","cursor.exe","claude","claude.exe","code","code.exe","Cursor Helper (Plugin)")
+| project Timestamp, DeviceId, ReportId, DeviceName, FileName, FolderPath, InitiatingProcessFileName, InitiatingProcessAccountName

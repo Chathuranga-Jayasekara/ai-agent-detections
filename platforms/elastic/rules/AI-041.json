@@ -1,0 +1,33 @@
+{
+  "rule_id": "d2fb5af6-fe9a-5e03-b225-17ffbac1a010",
+  "name": "AI-041 Coding assistant launched a remote tunnel outside policy",
+  "description": "Endpoint ancestry and network telemetry link an unapproved tunnel to an assistant.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"open_tunnel\" and ai_result:\"success\" and ai_origin:\"assistant\" and ai_trust:\"unapproved\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-041",
+    "egress"
+  ],
+  "references": [
+    "https://cursor.com/blog/claude-code-extension-security-notice",
+    "https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/"
+  ],
+  "false_positives": [
+    "A developer started a legitimate remote IDE session."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Check destination, process signer, approved development hosts and recent extension changes."
+}

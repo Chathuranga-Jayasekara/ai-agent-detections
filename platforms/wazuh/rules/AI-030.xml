@@ -1,0 +1,13 @@
+<group name="ai_agent,">
+  <rule id="115030" level="13">
+    <decoded_as>json</decoded_as>
+    <field name="ai_schema" type="pcre2">^ai1$</field>
+    <field name="ai_action" type="pcre2">^deploy_model$</field>
+    <field name="ai_result" type="pcre2">^success$</field>
+    <field name="ai_validation" type="pcre2">^failed$</field>
+    <field name="ai_object" type="pcre2">^signature$</field>
+    <field name="ai_environment" type="pcre2">^production$</field>
+    <description>AI-030 Production model release failed signature verification</description>
+    <group>ai_audit,ai_supply,</group>
+  </rule>
+</group>

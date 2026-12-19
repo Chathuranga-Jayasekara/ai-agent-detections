@@ -1,0 +1,6 @@
+jsonPayload.ai_schema="ai1"
+AND jsonPayload.ai_action="change_acl"
+AND jsonPayload.ai_result="success"
+AND jsonPayload.ai_object="vector_index"
+AND jsonPayload.ai_scope="public"
+AND jsonPayload.ai_approval="missing"

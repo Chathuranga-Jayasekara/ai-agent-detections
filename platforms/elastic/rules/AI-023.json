@@ -1,0 +1,33 @@
+{
+  "rule_id": "971fd445-ae82-53b1-a6ec-6c925e4388b5",
+  "name": "AI-023 Retrieval returned another tenant’s restricted data",
+  "description": "Authorization scope excludes the retrieved document despite a successful return.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"retrieve\" and ai_result:\"success\" and ai_boundary:\"cross_tenant\" and ai_class:\"restricted\" and ai_scope:\"outside\"",
+  "severity": "critical",
+  "risk_score": 92,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-023",
+    "memory"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/",
+    "https://genai.owasp.org/llm-top-10/"
+  ],
+  "false_positives": [
+    "Tenant migration left ownership metadata stale."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Validate tenant mapping and effective document ACL at read time. Determine affected responses before containment."
+}

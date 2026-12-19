@@ -1,0 +1,33 @@
+{
+  "rule_id": "4524af1c-b15d-5f87-84b8-7a081074b6b7",
+  "name": "AI-044 Bedrock guardrail deletion accepted",
+  "description": "A Bedrock guardrail or version deletion completed without a reported API error.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"delete_guardrail\" and ai_result:\"success\" and ai_object:\"bedrock\"",
+  "severity": "medium",
+  "risk_score": 47,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-044",
+    "control"
+  ],
+  "references": [
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
+    "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteGuardrail.html"
+  ],
+  "false_positives": [
+    "An old version was pruned after migration."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Identify version and dependent applications. Verify live requests still reference the approved policy."
+}

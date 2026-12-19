@@ -1,0 +1,32 @@
+{
+  "rule_id": "dfd9c92b-c7de-5f39-ac54-5c5b943063d7",
+  "name": "AI-038 Requester approved its own protected action",
+  "description": "A protected workflow recorded the requesting agent as its own approver.",
+  "type": "query",
+  "language": "kuery",
+  "index": [
+    "ai-events-*"
+  ],
+  "query": "ai_schema:\"ai1\" and ai_action:\"approve\" and ai_result:\"success\" and ai_scope:\"self\" and ai_impact:\"high\" and ai_origin:\"agent\"",
+  "severity": "high",
+  "risk_score": 73,
+  "enabled": false,
+  "interval": "5m",
+  "author": [
+    "AI Agent Detections contributors"
+  ],
+  "tags": [
+    "ai1",
+    "AI-038",
+    "agent"
+  ],
+  "references": [
+    "https://genai.owasp.org/agentic-applications-2026/"
+  ],
+  "false_positives": [
+    "A low-risk automation policy was incorrectly marked high impact."
+  ],
+  "from": "now-10m",
+  "to": "now",
+  "note": "Compare immutable requester and approver IDs against separation-of-duties policy."
+}

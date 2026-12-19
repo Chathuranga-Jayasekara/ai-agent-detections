@@ -1,0 +1,17 @@
+rule ai_audit_039 {
+  meta:
+    author = "AI Agent Detections contributors"
+    description = "Agent sent restricted data to an unapproved external service"
+    severity = "CRITICAL"
+    detection_id = "AI-039"
+  events:
+    $e.additional.fields["ai_schema"] = "ai1"
+    $e.additional.fields["ai_action"] = "transfer"
+    $e.additional.fields["ai_result"] = "success"
+    $e.additional.fields["ai_class"] = "restricted"
+    $e.additional.fields["ai_boundary"] = "external"
+    $e.additional.fields["ai_trust"] = "unapproved"
+    $e.additional.fields["ai_origin"] = "agent"
+  condition:
+    $e
+}
